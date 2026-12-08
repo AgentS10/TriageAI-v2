@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-08T14:26:15+00:00",
-  "experiment_hash": "b4241291094d",
+  "generated_utc": "2026-12-08T14:36:34+00:00",
+  "experiment_hash": "77b637f0bbff",
   "mimic": {
     "flow": {
       "triage_rows": 425087,
       "excluded_missing_or_invalid_esi": 6987,
       "stays_with_medrecon": 305273,
-      "age_source": "unavailable (patients.csv not provided)",
-      "age_missing": 418100,
+      "age_source": "mimic-iv hosp/patients.csv",
+      "age_missing": 6427,
       "final_rows": 418100,
       "patients": 201252
     },
@@ -43,7 +43,7 @@
           "spo2": 0.0347,
           "temperature": 0.0424,
           "pain": 0.0836,
-          "age": 1.0,
+          "age": 0.0151,
           "sex_male": 0.0
         },
         "median": {
@@ -54,7 +54,7 @@
           "spo2": 99.0,
           "temperature": 36.67,
           "pain": 4.0,
-          "age": null
+          "age": 54.0
         },
         "sex_male_fraction": 0.4528,
         "arrival": {
@@ -114,7 +114,7 @@
           "spo2": 0.0332,
           "temperature": 0.0407,
           "pain": 0.0768,
-          "age": 1.0,
+          "age": 0.0154,
           "sex_male": 0.0
         },
         "median": {
@@ -125,7 +125,7 @@
           "spo2": 99.0,
           "temperature": 36.67,
           "pain": 4.0,
-          "age": null
+          "age": 53.0
         },
         "sex_male_fraction": 0.4569,
         "arrival": {
@@ -185,7 +185,7 @@
           "spo2": 0.0325,
           "temperature": 0.0408,
           "pain": 0.0764,
-          "age": 1.0,
+          "age": 0.0156,
           "sex_male": 0.0
         },
         "median": {
@@ -196,7 +196,7 @@
           "spo2": 99.0,
           "temperature": 36.67,
           "pain": 4.0,
-          "age": null
+          "age": 53.0
         },
         "sex_male_fraction": 0.462,
         "arrival": {

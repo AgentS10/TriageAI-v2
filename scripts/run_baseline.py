@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from triage_v2 import metrics, model  # noqa: E402
 from triage_v2.config import REPORTS_DIR, experiment_hash, load_experiment, load_paths  # noqa: E402
 
-EXTERNAL_SETS = {"harmonised", "harmonised_no_meds"}
+EXTERNAL_SETS = {"harmonised", "harmonised_no_meds", "harmonised_no_age"}
 
 
 def evaluate(y, prob, exp, seed) -> dict:

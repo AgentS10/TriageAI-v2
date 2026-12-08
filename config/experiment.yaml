@@ -36,6 +36,8 @@ feature_sets:
                arrival, cc, med_anticoagulant, med_antidiabetic]
   harmonised_no_meds: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, age, sex_male,
                        arrival, cc]
+  harmonised_no_age: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, sex_male,
+                      arrival, cc, med_anticoagulant, med_antidiabetic]
   # MIMIC-only: adds pain, which the Yale dataset does not have.
   mimic_full: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, pain, age, sex_male,
                arrival, cc, med_anticoagulant, med_antidiabetic]
