@@ -82,32 +82,38 @@ BOOTSTRAP_KEYS = ["auc_ovr_weighted", "auc_ovr_macro", "f1_macro", "under_triage
                   "critical_under_triage_rate", "brier_multiclass", "ece_top_label"]
 
 
-def _fast(y: np.ndarray, prob: np.ndarray, n_bins: int) -> dict:
+def _fast(y: np.ndarray, prob: np.ndarray, n_bins: int, keys: list[str] | None = None) -> dict:
     pred = prob.argmax(axis=1)
     labels = list(range(N_CLASSES))
-    return {
-        "auc_ovr_weighted": roc_auc_score(y, prob, multi_class="ovr", average="weighted", labels=labels),
-        "auc_ovr_macro": roc_auc_score(y, prob, multi_class="ovr", average="macro", labels=labels),
-        "f1_macro": f1_score(y, pred, average="macro", labels=labels, zero_division=0),
-        "under_triage_rate": (pred > y).mean(),
-        "critical_under_triage_rate": (pred[y <= 1] >= 2).mean(),
-        "brier_multiclass": multiclass_brier(y, prob),
-        "ece_top_label": expected_calibration_error(y, prob, n_bins),
+    fns = {
+        "auc_ovr_weighted": lambda: roc_auc_score(y, prob, multi_class="ovr", average="weighted", labels=labels),
+        "auc_ovr_macro": lambda: roc_auc_score(y, prob, multi_class="ovr", average="macro", labels=labels),
+        "f1_macro": lambda: f1_score(y, pred, average="macro", labels=labels, zero_division=0),
+        "under_triage_rate": lambda: (pred > y).mean(),
+        "critical_under_triage_rate": lambda: (pred[y <= 1] >= 2).mean(),
+        "brier_multiclass": lambda: multiclass_brier(y, prob),
+        "ece_top_label": lambda: expected_calibration_error(y, prob, n_bins),
     }
+    return {k: fns[k]() for k in (keys or BOOTSTRAP_KEYS)}
+
+
+CHEAP_KEYS = ["f1_macro", "under_triage_rate", "critical_under_triage_rate", "brier_multiclass", "ece_top_label"]
 
 
 def bootstrap_ci(y: np.ndarray, prob: np.ndarray, reps: int, seed: int, n_bins: int = 15,
-                 alpha: float = 0.05) -> dict:
-    """Percentile bootstrap CIs (resampling visits with replacement)."""
+                 alpha: float = 0.05, keys: list[str] | None = None) -> dict:
+    """Percentile bootstrap CIs (resampling visits with replacement).
+    `keys` limits the metrics (AUC on very large sets is slow)."""
     rng = np.random.default_rng(seed)
     n = len(y)
-    draws = {k: [] for k in BOOTSTRAP_KEYS}
+    keys = keys or BOOTSTRAP_KEYS
+    draws = {k: [] for k in keys}
     for _ in range(reps):
         i = rng.integers(0, n, n)
         yi = y[i]
         if len(np.unique(yi)) < N_CLASSES:
             continue
-        for k, v in _fast(yi, prob[i], n_bins).items():
+        for k, v in _fast(yi, prob[i], n_bins, keys).items():
             draws[k].append(float(v))
     return {
         k: {"lo": float(np.quantile(v, alpha / 2)), "hi": float(np.quantile(v, 1 - alpha / 2)), "reps": len(v)}

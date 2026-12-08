@@ -3,37 +3,60 @@
 Development and external validation of a machine-learning model that predicts
 the Emergency Severity Index (ESI) assigned at emergency department triage.
 The model is trained on MIMIC-IV-ED (Beth Israel Deaconess Medical Center,
-Boston). It is validated, without retraining, on 558,029 visits from three EDs
-of the Yale New Haven Health System.
+Boston). It is validated, without retraining, on 558,029 visits from three
+EDs of the Yale New Haven Health System. The study asks where external
+performance is lost, and whether the model is equally reliable across
+patient groups.
 
-This is the research-grade follow-up to my BSc dissertation project,
+This is the research follow-up to my BSc dissertation project,
 [TriageAI](https://github.com/AgentS10/TriageAI). v1 built a full clinical
-decision-support application. v2 focuses on whether the model itself can be
-trusted outside the hospital it was trained in, covering calibration, dataset
-shift and subgroup performance. It is reported against TRIPOD+AI.
+decision-support application. v2 focuses on whether the model can be trusted
+outside the hospital it was trained in. Full write-up, reported following
+TRIPOD+AI: **[reports/REPORT.md](reports/REPORT.md)**.
 
-Status: milestone 1 of 5 (honest features and baseline re-run). See
-[PLAN.md](PLAN.md) for the agreed plan and the list of v1 issues being fixed.
+## Main results
 
-## Why a v2
+| | MIMIC-IV-ED test (n = 62,666) | Yale external (n = 558,029) |
+|---|---|---|
+| Weighted one-vs-rest AUC | 0.792 (95% CI 0.789 to 0.795) | 0.729 (0.728 to 0.730) |
+| High-acuity AUC (ESI 1-2) | 0.829 (0.826 to 0.832) | 0.779 (0.778 to 0.780) |
+| Top-label calibration error | 0.005 | 0.263 |
 
-In v1, external validation on the Yale data dropped the weighted AUC from
-0.71 to 0.64, and the model almost never predicted ESI 4 or 5. Reviewing the
-pipeline showed several causes that had nothing to do with the hospitals
-themselves. Four features were constants. Pain was a constant at the external
-site. The split was by visit rather than by patient. SMOTE was applied before
-probabilities were used. v2 removes these problems first, so that the
-remaining gap can be attributed to real differences between sites.
+v1 reported 0.709 internally and 0.639 externally. Those figures came from a
+pipeline with constant features, a split by visit and oversampling. See
+[PLAN.md](PLAN.md) for what was fixed.
+
+1. **Missing vital signs mean different things at the two sites.** At MIMIC,
+   2% of visits have no triage vitals, and 70% of those are ESI 1. At Yale,
+   29% have none, and 2.8% of those are ESI 1. The model therefore predicted
+   ESI 1 for 24% of Yale visits, against 0.9% in reality.
+2. **Training with the target site's missingness patterns fixes most of
+   this, without using any Yale outcomes.** External AUC rose to 0.753, the
+   ESI 1 prediction rate fell to 2.4%, and internal performance was
+   unchanged.
+3. **Recalibration on development data cannot detect this.** Label-shift
+   correction that assumes stable features made calibration worse.
+4. **Triage practice itself differs.** A model trained at Yale with the same
+   features reached 0.838 there.
+5. **Critical under-triage is uneven.** True ESI 1-2 predicted as 3-5 is more
+   common for women, younger adults and walk-in patients, at both sites.
+
+Details: [calibration](reports/calibration/calibration_summary.md),
+[shift analysis](reports/shift/shift_summary.md),
+[subgroups](reports/fairness/fairness_summary.md),
+[baseline and comparison models](reports/baseline/baseline_summary.md),
+[model card](docs/MODEL_CARD.md),
+[TRIPOD+AI checklist](docs/TRIPOD-AI.md).
 
 ## Repository layout
 
 ```
-config/            experiment settings (hashed into every result) and local paths
-src/triage_v2/     harmonisation, cohort building, split, model, metrics
-scripts/           build_cohorts.py, run_baseline.py
+config/            experiment.yaml (model, split; hashed into results), analysis.yaml, local paths
+src/triage_v2/     harmonise, cohorts, split, model, metrics, calibration, shift, fairness
+scripts/           build_cohorts.py, run_baseline.py, run_calibration.py, run_shift.py, run_fairness.py
 tests/             unit tests, plus guards that stop data or models being committed
-reports/           aggregate results only (counts, metrics, summaries)
-docs/              data sources and licences, TRIPOD+AI checklist
+reports/           aggregate results only, and REPORT.md
+docs/              data sources and licences, model card, TRIPOD+AI checklist
 ```
 
 ## Reproducing
@@ -50,25 +73,31 @@ copy config\paths.example.yaml config\paths.local.yaml   # then edit the paths
 python -m pytest
 python scripts/build_cohorts.py
 python scripts/run_baseline.py
+python scripts/run_calibration.py
+python scripts/run_shift.py
+python scripts/run_fairness.py
 ```
 
 All row-level outputs and trained models are written to `work_dir`, which
-must be outside the repository. The code refuses to run otherwise.
+must be outside the repository. The code refuses to run otherwise. The full
+run takes one to two hours on a 16-core desktop, mostly for bootstrap
+intervals.
 
 ## Data
 
 No data or trained models are included or will be published here. MIMIC-IV
-and MIMIC-IV-ED are under the PhysioNet Credentialed Health Data License.
-Models derived from them are treated as sensitive. The Yale dataset is
-described in Hong et al., PLoS ONE 2018, which must be cited by anyone using
-it.
+and MIMIC-IV-ED are under the PhysioNet Credentialed Health Data License,
+and models derived from them are treated as sensitive. The Yale dataset is
+described in Hong et al., PLoS ONE 2018, which anyone using it must cite.
 
-## Limitations to keep in mind
+## Limitations
 
-- The outcome is the ESI assigned by the triage nurse. That is a measure of
-  practice, not of true patient urgency.
-- Both sites are large US academic systems. Results say nothing yet about
-  other countries or ED types.
+- The outcome is the ESI assigned by the triage nurse. That is a record of
+  practice, not of true urgency, and the model inherits any bias in it.
+- Subgroup results are not adjusted for case mix.
+- Both sites are large US health systems. Results say nothing about other
+  countries or ED types.
+- Research code. Not for clinical use.
 
 ## Licence
 

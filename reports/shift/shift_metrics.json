@@ -1,0 +1,497 @@
+{
+  "generated_utc": "2026-12-08T15:06:00+00:00",
+  "model": "harmonised_no_meds",
+  "features": [
+    "heart_rate",
+    "sbp",
+    "dbp",
+    "resp_rate",
+    "spo2",
+    "temperature",
+    "age",
+    "sex_male",
+    "arrival",
+    "cc"
+  ],
+  "A_descriptive": {
+    "smd_mimic_train_minus_yale": {
+      "heart_rate": -0.031,
+      "sbp": 0.073,
+      "dbp": -0.207,
+      "resp_rate": -0.035,
+      "spo2": 0.568,
+      "temperature": 0.004,
+      "age": 0.159
+    },
+    "missing_fraction": {
+      "heart_rate": {
+        "mimic": 0.0246,
+        "yale": 0.2944
+      },
+      "sbp": {
+        "mimic": 0.0278,
+        "yale": 0.2977
+      },
+      "dbp": {
+        "mimic": 0.0306,
+        "yale": 0.298
+      },
+      "resp_rate": {
+        "mimic": 0.0324,
+        "yale": 0.3023
+      },
+      "spo2": {
+        "mimic": 0.0332,
+        "yale": 0.4827
+      },
+      "temperature": {
+        "mimic": 0.0407,
+        "yale": 0.3246
+      },
+      "age": {
+        "mimic": 0.0154,
+        "yale": 0.0212
+      }
+    },
+    "all_vitals_missing": {
+      "mimic": 0.0215,
+      "yale": 0.2917
+    },
+    "any_vital_missing": {
+      "mimic": 0.0641,
+      "yale": 0.5147
+    },
+    "total_variation": {
+      "cc": 0.0825,
+      "arrival": 0.0198,
+      "sex_male": 0.0095
+    },
+    "esi_mix": {
+      "mimic_train": [
+        0.0569,
+        0.3329,
+        0.5392,
+        0.0683,
+        0.0026
+      ],
+      "yale": [
+        0.0094,
+        0.2931,
+        0.4233,
+        0.224,
+        0.0502
+      ]
+    }
+  },
+  "B_missingness": {
+    "esi_mix_by_missingness": {
+      "mimic_train": {
+        "complete": {
+          "n": 273384,
+          "esi_mix": [
+            0.0357,
+            0.3342,
+            0.5567,
+            0.0708,
+            0.0026
+          ]
+        },
+        "some_missing": {
+          "n": 12465,
+          "esi_mix": [
+            0.2005,
+            0.3503,
+            0.4007,
+            0.046,
+            0.0025
+          ]
+        },
+        "all_missing": {
+          "n": 6268,
+          "esi_mix": [
+            0.6954,
+            0.2427,
+            0.0525,
+            0.0061,
+            0.0034
+          ]
+        }
+      },
+      "yale": {
+        "complete": {
+          "n": 270812,
+          "esi_mix": [
+            0.001,
+            0.2518,
+            0.4381,
+            0.2651,
+            0.0439
+          ]
+        },
+        "some_missing": {
+          "n": 124425,
+          "esi_mix": [
+            0.0041,
+            0.2477,
+            0.4482,
+            0.2555,
+            0.0445
+          ]
+        },
+        "all_missing": {
+          "n": 162792,
+          "esi_mix": [
+            0.0276,
+            0.3964,
+            0.3797,
+            0.1315,
+            0.0648
+          ]
+        }
+      }
+    },
+    "primary_model_on_yale_by_missingness": {
+      "complete": {
+        "n": 270812,
+        "auc_ovr_weighted": 0.7507321190474134,
+        "auc_ovr_macro": 0.8087144258809638,
+        "auc_high_acuity": 0.8246264149548013,
+        "predicted_esi1_share": 0.02222205810673087,
+        "true_esi1_share": 0.0010228497998611584,
+        "mean_p_esi1": 0.0305378008633852,
+        "under_triage_rate": 0.11574819431930639,
+        "ece_top_label": 0.18325207038628566
+      },
+      "some_missing": {
+        "n": 124425,
+        "auc_ovr_weighted": 0.7639107022687626,
+        "auc_ovr_macro": 0.8211193233175283,
+        "auc_high_acuity": 0.8391532519697238,
+        "predicted_esi1_share": 0.0354671488848704,
+        "true_esi1_share": 0.004058669881454691,
+        "mean_p_esi1": 0.05700802430510521,
+        "under_triage_rate": 0.10738195700221016,
+        "ece_top_label": 0.16346797584840664
+      },
+      "all_missing": {
+        "n": 162792,
+        "auc_ovr_weighted": 0.653454946135086,
+        "auc_ovr_macro": 0.7326235896018765,
+        "auc_high_acuity": 0.6831845583603484,
+        "predicted_esi1_share": 0.7527949776401789,
+        "true_esi1_share": 0.027575065113764806,
+        "mean_p_esi1": 0.5519981980323792,
+        "under_triage_rate": 0.01563344636100054,
+        "ece_top_label": 0.4726695044161052
+      }
+    }
+  },
+  "C_yale_missingness_patterns_top": {
+    "000000": 0.4853,
+    "111111": 0.2917,
+    "000010": 0.1763,
+    "000001": 0.0209,
+    "000011": 0.0088,
+    "000100": 0.0054,
+    "011000": 0.0028,
+    "000110": 0.0023
+  },
+  "C_missingness_augmented": {
+    "pattern_order": [
+      "heart_rate",
+      "sbp",
+      "dbp",
+      "resp_rate",
+      "spo2",
+      "temperature"
+    ],
+    "primary": {
+      "mimic_test": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7923587117334094,
+        "auc_ovr_macro": 0.856375435903125,
+        "auc_high_acuity": 0.8289949398713846,
+        "predicted_esi1_share": 0.04972393323333227,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.05947832390666008,
+        "under_triage_rate": 0.1639166374110363,
+        "ece_top_label": 0.005131096747814624
+      },
+      "mimic_test_with_yale_missingness": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7439326331339495,
+        "auc_ovr_macro": 0.8164148010817286,
+        "auc_high_acuity": 0.7713823456032257,
+        "predicted_esi1_share": 0.22701305333035457,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.18641771376132965,
+        "under_triage_rate": 0.12327258800625539,
+        "ece_top_label": 0.09219367281437084
+      },
+      "yale": {
+        "n": 558029,
+        "auc_ovr_weighted": 0.7287281998252851,
+        "auc_ovr_macro": 0.7966530787159805,
+        "auc_high_acuity": 0.7793253791624002,
+        "predicted_esi1_share": 0.23830302726202401,
+        "true_esi1_share": 0.009445745651211675,
+        "mean_p_esi1": 0.18856389820575714,
+        "under_triage_rate": 0.08467660282888524,
+        "ece_top_label": 0.2632654759310911
+      }
+    },
+    "augmented": {
+      "mimic_test": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7887842749033264,
+        "auc_ovr_macro": 0.8526848450383634,
+        "auc_high_acuity": 0.8249068785133663,
+        "predicted_esi1_share": 0.032425876871030546,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.04761306941509247,
+        "under_triage_rate": 0.17764018766157086,
+        "ece_top_label": 0.005451600129885199
+      },
+      "mimic_test_with_yale_missingness": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7791191715629463,
+        "auc_ovr_macro": 0.8409551005875479,
+        "auc_high_acuity": 0.8159572096850604,
+        "predicted_esi1_share": 0.026824753454823987,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.05895962566137314,
+        "under_triage_rate": 0.1821083203012798,
+        "ece_top_label": 0.003977295822254578
+      },
+      "yale": {
+        "n": 558029,
+        "auc_ovr_weighted": 0.752525765565237,
+        "auc_ovr_macro": 0.8116419814706651,
+        "auc_high_acuity": 0.8115757269538992,
+        "predicted_esi1_share": 0.024208419275700725,
+        "true_esi1_share": 0.009445745651211675,
+        "mean_p_esi1": 0.05759875476360321,
+        "under_triage_rate": 0.13349843825320906,
+        "ece_top_label": 0.15514619275474253
+      }
+    },
+    "augmented_on_yale_by_missingness": {
+      "complete": {
+        "n": 270812,
+        "auc_ovr_weighted": 0.7502696842540773,
+        "auc_ovr_macro": 0.8085777239569568,
+        "auc_high_acuity": 0.8243988636621765,
+        "predicted_esi1_share": 0.021778946280076216,
+        "true_esi1_share": 0.0010228497998611584,
+        "mean_p_esi1": 0.030283650383353233,
+        "under_triage_rate": 0.11647194363617565,
+        "ece_top_label": 0.18266632933393936
+      },
+      "some_missing": {
+        "n": 124425,
+        "auc_ovr_weighted": 0.7718194973635111,
+        "auc_ovr_macro": 0.8259249295560933,
+        "auc_high_acuity": 0.8400650806221187,
+        "predicted_esi1_share": 0.025613823588507133,
+        "true_esi1_share": 0.004058669881454691,
+        "mean_p_esi1": 0.04121246933937073,
+        "under_triage_rate": 0.11711472774763915,
+        "ece_top_label": 0.15961824294096594
+      },
+      "all_missing": {
+        "n": 162792,
+        "auc_ovr_weighted": 0.7161895658059321,
+        "auc_ovr_macro": 0.773208614426655,
+        "auc_high_acuity": 0.7265683444274993,
+        "predicted_esi1_share": 0.02717578259373925,
+        "true_esi1_share": 0.027575065113764806,
+        "mean_p_esi1": 0.1155630424618721,
+        "under_triage_rate": 0.1743451766671581,
+        "ece_top_label": 0.10594706429484652
+      }
+    }
+  },
+  "D_domain_classifier": {
+    "all_features": {
+      "auc": 0.9073199125458795,
+      "n_per_domain": 100000,
+      "gain_share": {
+        "spo2": 0.7283,
+        "arrival": 0.0793,
+        "temperature": 0.0359,
+        "age": 0.0293,
+        "resp_rate": 0.0262,
+        "cc": 0.0247,
+        "sex_male": 0.0224,
+        "heart_rate": 0.0202,
+        "dbp": 0.018,
+        "sbp": 0.0157
+      }
+    },
+    "after_missingness_augmentation": {
+      "auc": 0.7927118482955234,
+      "n_per_domain": 100000,
+      "gain_share": {
+        "spo2": 0.5176,
+        "arrival": 0.1367,
+        "temperature": 0.0613,
+        "age": 0.055,
+        "resp_rate": 0.0461,
+        "cc": 0.0456,
+        "sex_male": 0.0393,
+        "dbp": 0.0383,
+        "sbp": 0.0303,
+        "heart_rate": 0.0298
+      }
+    },
+    "without_vitals": {
+      "auc": 0.5958792123573556,
+      "n_per_domain": 100000,
+      "gain_share": {
+        "cc": 0.3511,
+        "age": 0.2797,
+        "arrival": 0.2615,
+        "sex_male": 0.1078
+      }
+    }
+  },
+  "E_decomposition": {
+    "effective_sample_size_covariate_weights": 9490.2,
+    "rows": {
+      "1_mimic_test_internal": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7923587117334094,
+        "auc_ovr_macro": 0.856375435903125,
+        "auc_high_acuity": 0.8289949398713846,
+        "predicted_esi1_share": 0.04972393323333227,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.05947832390666008,
+        "under_triage_rate": 0.1639166374110363,
+        "ece_top_label": 0.005131096747814624,
+        "auc_ovr_weighted_ci95": [
+          0.7892056657575394,
+          0.7948734395072604
+        ]
+      },
+      "2_mimic_test_reweighted_to_yale_esi_mix": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7846965339219718,
+        "auc_ovr_macro": 0.8401146647819064,
+        "auc_high_acuity": 0.846704151346136,
+        "predicted_esi1_share": 0.01749270269139465,
+        "true_esi1_share": 0.010108919636669223,
+        "mean_p_esi1": 0.03204275253581051,
+        "under_triage_rate": 0.12994194604399376
+      },
+      "3_mimic_test_reweighted_to_yale_covariates": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.8400720507113802,
+        "auc_ovr_macro": 0.8655323550321171,
+        "auc_high_acuity": 0.8888049194386964,
+        "predicted_esi1_share": 0.22465592701849357,
+        "true_esi1_share": 0.18290528362977473,
+        "mean_p_esi1": 0.18474069237709045,
+        "under_triage_rate": 0.13842999161686612
+      },
+      "4_mimic_test_with_yale_missingness": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7439326331339495,
+        "auc_ovr_macro": 0.8164148010817286,
+        "auc_high_acuity": 0.7713823456032257,
+        "predicted_esi1_share": 0.22701305333035457,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.18641771376132965,
+        "under_triage_rate": 0.12327258800625539,
+        "ece_top_label": 0.09219367281437084,
+        "auc_ovr_weighted_ci95": [
+          0.7409123224317125,
+          0.7464478093161605
+        ]
+      },
+      "5_yale_test_split_transported_model": {
+        "n": 83740,
+        "auc_ovr_weighted": 0.7288060351561406,
+        "auc_ovr_macro": 0.7959829570207477,
+        "auc_high_acuity": 0.7800119539766727,
+        "predicted_esi1_share": 0.23840458562216385,
+        "true_esi1_share": 0.009051827083830906,
+        "mean_p_esi1": 0.18872980773448944,
+        "under_triage_rate": 0.0839264389777884,
+        "ece_top_label": 0.2618837467189019,
+        "auc_ovr_weighted_ci95": [
+          0.726297125376714,
+          0.7306137034780027
+        ]
+      },
+      "6_yale_test_split_augmented_model": {
+        "n": 83740,
+        "auc_ovr_weighted": 0.7525799475733096,
+        "auc_ovr_macro": 0.8111163284700078,
+        "auc_high_acuity": 0.8124857765588195,
+        "predicted_esi1_share": 0.02393121566754239,
+        "true_esi1_share": 0.009051827083830906,
+        "mean_p_esi1": 0.05753374844789505,
+        "under_triage_rate": 0.1330785765464533,
+        "ece_top_label": 0.1544427480490788,
+        "auc_ovr_weighted_ci95": [
+          0.749667418054863,
+          0.7545223213776262
+        ]
+      },
+      "7_yale_test_split_local_model": {
+        "n": 83740,
+        "auc_ovr_weighted": 0.8384665729626134,
+        "auc_ovr_macro": 0.8768018403824215,
+        "auc_high_acuity": 0.8670973741582274,
+        "predicted_esi1_share": 0.00017912586577501792,
+        "true_esi1_share": 0.009051827083830906,
+        "mean_p_esi1": 0.009400120005011559,
+        "under_triage_rate": 0.18772390733221878,
+        "ece_top_label": 0.004953063876753586,
+        "auc_ovr_weighted_ci95": [
+          0.8365075410909506,
+          0.840397501836377
+        ]
+      },
+      "8_mimic_test_yale_local_model_reverse": {
+        "n": 62666,
+        "auc_ovr_weighted": 0.7099964734180034,
+        "auc_ovr_macro": 0.8021762524388171,
+        "auc_high_acuity": 0.7848103130726843,
+        "predicted_esi1_share": 0.0004787284971116714,
+        "true_esi1_share": 0.05992085022181087,
+        "mean_p_esi1": 0.004246266093105078,
+        "under_triage_rate": 0.3674241215332078,
+        "ece_top_label": 0.13412189808221855,
+        "auc_ovr_weighted_ci95": [
+          0.7069161714886641,
+          0.7127897579816486
+        ]
+      }
+    },
+    "local_model_gain_importance": {
+      "arrival": 110.32,
+      "cc": 69.62,
+      "age": 10.57,
+      "heart_rate": 7.68,
+      "sex_male": 6.96,
+      "resp_rate": 6.47,
+      "temperature": 5.93,
+      "sbp": 4.19,
+      "dbp": 4.07,
+      "spo2": 4.04
+    },
+    "transported_model_gain_importance": {
+      "cc": 37.95,
+      "arrival": 37.38,
+      "heart_rate": 21.81,
+      "resp_rate": 11.25,
+      "sbp": 9.37,
+      "age": 8.43,
+      "spo2": 8.14,
+      "sex_male": 5.66,
+      "temperature": 4.54,
+      "dbp": 2.87
+    }
+  }
+}

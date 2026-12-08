@@ -1,0 +1,17 @@
+# Settings for milestones 2 to 4. Kept separate from experiment.yaml so the
+# baseline results keep their config hash.
+
+# Primary model: harmonised features without medication flags. Medication
+# flags added almost nothing (baseline) and MIMIC medication reconciliation
+# is often completed after triage.
+primary_model: harmonised_no_meds
+comparison_model: harmonised
+
+seed: 20261208
+bootstrap_reps_internal: 200
+bootstrap_reps_external: 100
+ece_bins: 15
+
+# Milestone 3
+domain_classifier_n_per_domain: 100000
+yale_local_split: {train: 0.70, validation: 0.15}   # row-level (no patient id in Yale)

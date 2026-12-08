@@ -30,19 +30,19 @@ across patient subgroups?
 
 ## Milestones
 
-1. **Honest features and baseline re-run** (in progress)
+1. **Honest features and baseline re-run** (done, `reports/baseline/`)
    - Harmonised cohort tables for both sites, with an aggregate participant flow.
    - Patient-level split, fixed in `config/experiment.yaml`.
    - Four models: v1-equivalent, harmonised, harmonised without medication
      flags, MIMIC-only with pain.
    - Internal test and external (Yale) metrics with bootstrap CIs.
-2. **Calibration**
+2. **Calibration** (done, `reports/calibration/`)
    - Reliability diagrams per class, classwise and top-label ECE, Brier score.
    - Recalibration fitted on the validation partition only (temperature
      scaling and per-class isotonic regression, compared).
    - External calibration before and after recalibration, and calibration-in-
      the-large after a prior (label-shift) correction.
-3. **External validation and shift analysis**
+3. **External validation and shift analysis** (done, `reports/shift/`)
    - Per-site results (Yale EDs A, B, C).
    - Decomposition of the drop: label shift (ESI mix), covariate shift
      (vitals, age, complaint mix, arrival), missingness shift (vitals missing
@@ -50,12 +50,12 @@ across patient subgroups?
      features, different ESI assigned).
    - Methods: domain classifier to show which features separate the sites,
      importance reweighting, and prior-shift adjustment of the outputs.
-4. **Subgroup and fairness checks**
+4. **Subgroup and fairness checks** (done, `reports/fairness/`)
    - Sex, age band, race and ethnicity, and arrival mode, at both sites.
    - Per subgroup: AUC, calibration, under-triage and critical under-triage
      (true ESI 1 or 2 predicted 3 to 5), with CIs.
    - Report gaps with CIs. Make no fairness claims beyond what the CIs support.
-5. **Reporting to TRIPOD+AI**
+5. **Reporting to TRIPOD+AI** (first full draft, `reports/REPORT.md`)
    - Completed checklist (`docs/TRIPOD-AI.md`), participant flow, model card.
    - A short paper-style report in `reports/`.
 6. **Optional, later**: a thin inference demo that reuses the v1 confirm or

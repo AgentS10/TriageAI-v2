@@ -5,6 +5,8 @@ themselves.
 
 ## MIMIC-IV-ED v2.2 (development data)
 
+- Setting: ED of Beth Israel Deaconess Medical Center, Boston, 2011 to 2019.
+
 - Source: PhysioNet, https://physionet.org/content/mimic-iv-ed/2.2/
 - Licence: PhysioNet Credentialed Health Data License 1.5.0, with the Data Use
   Agreement. You need credentialed access and the required training.
@@ -27,8 +29,10 @@ themselves.
   e0201016. Data file `5v_cleandf.RData` from
   https://github.com/yaleemmlc/admissionprediction (also mirrored on Kaggle as
   "Hospital Triage and Patient History Data").
-- 560,486 adult ED visits from three EDs in one US health system, 972
-  de-identified columns.
+- 560,486 adult ED visits, March 2014 to July 2017, from one academic and
+  two community EDs of the Yale New Haven Health System, with 972
+  de-identified columns. Only visits that ended in admission or discharge are
+  included (Hong et al. 2018).
 - Licence: no licence is stated in the GitHub repository. The authors ask
   that research using the data cites the paper above. The Kaggle mirror's
   licence still needs to be checked. Until it is clear, the data are not

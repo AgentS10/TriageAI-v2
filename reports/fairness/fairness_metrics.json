@@ -1,0 +1,1646 @@
+{
+  "generated_utc": "2026-12-08T15:10:02+00:00",
+  "results": {
+    "harmonised_no_meds|mimic_test": {
+      "temperature": 1.000994054449854,
+      "overall": {
+        "group": "all",
+        "n": 62666,
+        "n_high_acuity": 24846,
+        "auc_high_acuity": 0.8289953479909006,
+        "under_triage_rate": 0.1639166374110363,
+        "critical_under_triage_rate": 0.3696369636963696,
+        "observed_high_acuity": 0.39648294130788625,
+        "predicted_high_acuity": 0.39770418405532837,
+        "calibration_in_the_large": 0.0012212427474421195,
+        "auc_high_acuity_ci95": [
+          0.8262771506271237,
+          0.8317822829864739
+        ],
+        "under_triage_rate_ci95": [
+          0.16129280630645007,
+          0.16709579357227203
+        ],
+        "critical_under_triage_rate_ci95": [
+          0.3650191630518528,
+          0.3755603445440128
+        ],
+        "calibration_in_the_large_ci95": [
+          -0.0017957812413001136,
+          0.004116763349640213
+        ]
+      },
+      "groups": {
+        "sex": [
+          {
+            "group": "female",
+            "n": 34290,
+            "n_high_acuity": 12650,
+            "auc_high_acuity": 0.823962284380411,
+            "under_triage_rate": 0.16932050160396617,
+            "critical_under_triage_rate": 0.41873517786561265,
+            "observed_high_acuity": 0.3689122193059201,
+            "predicted_high_acuity": 0.3683783710002899,
+            "calibration_in_the_large": -0.0005338483056301913,
+            "auc_high_acuity_ci95": [
+              0.8199019519581787,
+              0.8274222597539682
+            ],
+            "under_triage_rate_ci95": [
+              0.16584864391951007,
+              0.1729673374161563
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.41034461461077576,
+              0.426180043926844
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.005215291272676098,
+              0.0034921520536444236
+            ]
+          },
+          {
+            "group": "male",
+            "n": 28376,
+            "n_high_acuity": 12196,
+            "auc_high_acuity": 0.8324462168390131,
+            "under_triage_rate": 0.15738652382294896,
+            "critical_under_triage_rate": 0.3187110528041981,
+            "observed_high_acuity": 0.4297998308429659,
+            "predicted_high_acuity": 0.4331420063972473,
+            "calibration_in_the_large": 0.0033421755542814013,
+            "auc_high_acuity_ci95": [
+              0.8282396438432129,
+              0.8368621407656169
+            ],
+            "under_triage_rate_ci95": [
+              0.1530853538201297,
+              0.16183394417817876
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3102526166787627,
+              0.32698432662573335
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.0010258974178193186,
+              0.0076716630399008496
+            ]
+          }
+        ],
+        "age_band": [
+          {
+            "group": "18-44",
+            "n": 22315,
+            "n_high_acuity": 6234,
+            "auc_high_acuity": 0.8273139987076572,
+            "under_triage_rate": 0.16800358503248936,
+            "critical_under_triage_rate": 0.5538979788257941,
+            "observed_high_acuity": 0.2793636567331391,
+            "predicted_high_acuity": 0.2795460522174835,
+            "calibration_in_the_large": 0.00018239548434439978,
+            "auc_high_acuity_ci95": [
+              0.8214121504528901,
+              0.8328286332330265
+            ],
+            "under_triage_rate_ci95": [
+              0.16307416535962357,
+              0.17248487564418552
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.5435483632514709,
+              0.5684475433521458
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.005038638796883506,
+              0.004178800191041616
+            ]
+          },
+          {
+            "group": "45-64",
+            "n": 19926,
+            "n_high_acuity": 7822,
+            "auc_high_acuity": 0.8115102398999011,
+            "under_triage_rate": 0.16586369567399378,
+            "critical_under_triage_rate": 0.38851956021477885,
+            "observed_high_acuity": 0.39255244404295897,
+            "predicted_high_acuity": 0.3970646858215332,
+            "calibration_in_the_large": 0.004512241778574233,
+            "auc_high_acuity_ci95": [
+              0.804881723843391,
+              0.8178441185395382
+            ],
+            "under_triage_rate_ci95": [
+              0.16119517213690657,
+              0.17128751380106394
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3756046716299711,
+              0.39933595660920795
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.0009405569247897482,
+              0.00992010668754685
+            ]
+          },
+          {
+            "group": "65-79",
+            "n": 12666,
+            "n_high_acuity": 6402,
+            "auc_high_acuity": 0.8093308913681588,
+            "under_triage_rate": 0.15490288962576979,
+            "critical_under_triage_rate": 0.25945017182130586,
+            "observed_high_acuity": 0.5054476551397442,
+            "predicted_high_acuity": 0.5055503845214844,
+            "calibration_in_the_large": 0.0001027293817401631,
+            "auc_high_acuity_ci95": [
+              0.8011920193350885,
+              0.8165167284069098
+            ],
+            "under_triage_rate_ci95": [
+              0.14976314542870675,
+              0.16067227222485392
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.2486992632385844,
+              0.26882419579474626
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.006457805442956849,
+              0.007329069367144787
+            ]
+          },
+          {
+            "group": "80+",
+            "n": 6813,
+            "n_high_acuity": 3879,
+            "auc_high_acuity": 0.7898907880213543,
+            "under_triage_rate": 0.15661235872596507,
+            "critical_under_triage_rate": 0.22273781902552203,
+            "observed_high_acuity": 0.5693527080581242,
+            "predicted_high_acuity": 0.5676420331001282,
+            "calibration_in_the_large": -0.001710674957996039,
+            "auc_high_acuity_ci95": [
+              0.7786676864341885,
+              0.8015387158537036
+            ],
+            "under_triage_rate_ci95": [
+              0.14809555261999122,
+              0.16512916483193893
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.20914936489056846,
+              0.235163922948556
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.01181150509404592,
+              0.008608332090216499
+            ]
+          },
+          {
+            "group": "missing",
+            "n": 946,
+            "n_high_acuity": 509,
+            "auc_high_acuity": 0.771468262353158,
+            "under_triage_rate": 0.19978858350951373,
+            "critical_under_triage_rate": 0.3280943025540275,
+            "observed_high_acuity": 0.5380549682875264,
+            "predicted_high_acuity": 0.5305537581443787,
+            "calibration_in_the_large": -0.007501210143147752,
+            "auc_high_acuity_ci95": [
+              0.7413325962524204,
+              0.7997242573741355
+            ],
+            "under_triage_rate_ci95": [
+              0.17758985200845667,
+              0.22624207188160678
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.29399375,
+              0.3713006544737314
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.033095331225410314,
+              0.01856633684662892
+            ]
+          }
+        ],
+        "race_group": [
+          {
+            "group": "asian",
+            "n": 2651,
+            "n_high_acuity": 903,
+            "auc_high_acuity": 0.8382349959833861,
+            "under_triage_rate": 0.15579026782346284,
+            "critical_under_triage_rate": 0.4152823920265781,
+            "observed_high_acuity": 0.34062617880045265,
+            "predicted_high_acuity": 0.3437914550304413,
+            "calibration_in_the_large": 0.003165276229988634,
+            "auc_high_acuity_ci95": [
+              0.8242317863085853,
+              0.8544032354221758
+            ],
+            "under_triage_rate_ci95": [
+              0.13880611090154657,
+              0.1723972086005281
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.38029034671671696,
+              0.4538115564385323
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.010015139776562694,
+              0.017128624441611538
+            ]
+          },
+          {
+            "group": "black",
+            "n": 13189,
+            "n_high_acuity": 4406,
+            "auc_high_acuity": 0.8324588715387072,
+            "under_triage_rate": 0.14072333004776708,
+            "critical_under_triage_rate": 0.3778937812074444,
+            "observed_high_acuity": 0.3340662673439988,
+            "predicted_high_acuity": 0.3684614598751068,
+            "calibration_in_the_large": 0.03439519253110801,
+            "auc_high_acuity_ci95": [
+              0.826361280566635,
+              0.8390457103838326
+            ],
+            "under_triage_rate_ci95": [
+              0.1353229964364243,
+              0.14659375236939873
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.36597520880529977,
+              0.3932598235765838
+            ],
+            "calibration_in_the_large_ci95": [
+              0.02779431794141248,
+              0.041297105689100846
+            ]
+          },
+          {
+            "group": "hispanic",
+            "n": 5353,
+            "n_high_acuity": 1613,
+            "auc_high_acuity": 0.839819348806986,
+            "under_triage_rate": 0.13824023911825145,
+            "critical_under_triage_rate": 0.42157470551766896,
+            "observed_high_acuity": 0.3013263590509994,
+            "predicted_high_acuity": 0.33575940132141113,
+            "calibration_in_the_large": 0.03443304227041172,
+            "auc_high_acuity_ci95": [
+              0.8287542652847696,
+              0.8518853065335593
+            ],
+            "under_triage_rate_ci95": [
+              0.12889501214272372,
+              0.14814122921726136
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3947516747142454,
+              0.4432131246237207
+            ],
+            "calibration_in_the_large_ci95": [
+              0.027118533774834596,
+              0.04320384675590611
+            ]
+          },
+          {
+            "group": "other",
+            "n": 3830,
+            "n_high_acuity": 1331,
+            "auc_high_acuity": 0.8295381262948456,
+            "under_triage_rate": 0.15430809399477807,
+            "critical_under_triage_rate": 0.39669421487603307,
+            "observed_high_acuity": 0.34751958224543084,
+            "predicted_high_acuity": 0.3668319284915924,
+            "calibration_in_the_large": 0.01931234624616157,
+            "auc_high_acuity_ci95": [
+              0.8166070201501896,
+              0.8416640902091523
+            ],
+            "under_triage_rate_ci95": [
+              0.14359660574412533,
+              0.16528067885117492
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3695016214755428,
+              0.42417469020473736
+            ],
+            "calibration_in_the_large_ci95": [
+              0.007286329262795071,
+              0.03245573894395531
+            ]
+          },
+          {
+            "group": "unknown",
+            "n": 958,
+            "n_high_acuity": 586,
+            "auc_high_acuity": 0.8990742779551544,
+            "under_triage_rate": 0.15866388308977036,
+            "critical_under_triage_rate": 0.20648464163822525,
+            "observed_high_acuity": 0.6116910229645094,
+            "predicted_high_acuity": 0.5680015683174133,
+            "calibration_in_the_large": -0.04368945464709606,
+            "auc_high_acuity_ci95": [
+              0.8794493992772783,
+              0.9179339545029428
+            ],
+            "under_triage_rate_ci95": [
+              0.13778705636743216,
+              0.1837160751565762
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.1791057276038207,
+              0.2376072607260726
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.06589385150058781,
+              -0.021478312591670223
+            ]
+          },
+          {
+            "group": "white",
+            "n": 36685,
+            "n_high_acuity": 16007,
+            "auc_high_acuity": 0.8193449849804262,
+            "under_triage_rate": 0.17772931715960202,
+            "critical_under_triage_rate": 0.36327856562753796,
+            "observed_high_acuity": 0.4363363772659125,
+            "predicted_high_acuity": 0.41992831230163574,
+            "calibration_in_the_large": -0.01640806496427677,
+            "auc_high_acuity_ci95": [
+              0.8144403350277465,
+              0.8231914800564758
+            ],
+            "under_triage_rate_ci95": [
+              0.17355799373040753,
+              0.18217459452092136
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3570586922869021,
+              0.3708551587101207
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.020544625040850997,
+              -0.01265753466135821
+            ]
+          }
+        ],
+        "arrival": [
+          {
+            "group": "ambulance",
+            "n": 22972,
+            "n_high_acuity": 12583,
+            "auc_high_acuity": 0.7779771674059028,
+            "under_triage_rate": 0.1734285216785652,
+            "critical_under_triage_rate": 0.26996741635540017,
+            "observed_high_acuity": 0.5477537872192234,
+            "predicted_high_acuity": 0.5496826171875,
+            "calibration_in_the_large": 0.0019288299682765908,
+            "auc_high_acuity_ci95": [
+              0.7723231069788582,
+              0.7833423979904212
+            ],
+            "under_triage_rate_ci95": [
+              0.1680143217830402,
+              0.17854779731847467
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.26247192623154025,
+              0.27753257270773907
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.0032358883150815556,
+              0.007409762613826887
+            ]
+          },
+          {
+            "group": "other",
+            "n": 194,
+            "note": "fewer than 200 visits, not reported"
+          },
+          {
+            "group": "unknown",
+            "n": 2199,
+            "n_high_acuity": 1119,
+            "auc_high_acuity": 0.8729570052626352,
+            "under_triage_rate": 0.15006821282401092,
+            "critical_under_triage_rate": 0.24754244861483468,
+            "observed_high_acuity": 0.5088676671214188,
+            "predicted_high_acuity": 0.5093448162078857,
+            "calibration_in_the_large": 0.00047714908646689924,
+            "auc_high_acuity_ci95": [
+              0.8598352576447804,
+              0.886989238224807
+            ],
+            "under_triage_rate_ci95": [
+              0.13459527057753523,
+              0.16510914051841746
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.2227346062589885,
+              0.26911825792433536
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.015306740075607285,
+              0.016766880178191335
+            ]
+          },
+          {
+            "group": "walk_in",
+            "n": 37301,
+            "n_high_acuity": 11061,
+            "auc_high_acuity": 0.8235835357171208,
+            "under_triage_rate": 0.15849441033752446,
+            "critical_under_triage_rate": 0.49416870084079195,
+            "observed_high_acuity": 0.29653360499718506,
+            "predicted_high_acuity": 0.29766619205474854,
+            "calibration_in_the_large": 0.0011325870575634722,
+            "auc_high_acuity_ci95": [
+              0.8185180663491411,
+              0.8280013035188112
+            ],
+            "under_triage_rate_ci95": [
+              0.15508565454009277,
+              0.1619259537277821
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.4854668865459051,
+              0.504170971047951
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.0027532672030619308,
+              0.004626854642842591
+            ]
+          }
+        ]
+      }
+    },
+    "harmonised_no_meds|yale": {
+      "temperature": 1.000994054449854,
+      "overall": {
+        "group": "all",
+        "n": 558029,
+        "n_high_acuity": 168805,
+        "auc_high_acuity": 0.7793293952373344,
+        "under_triage_rate": 0.08467660282888524,
+        "critical_under_triage_rate": 0.2749029945795444,
+        "observed_high_acuity": 0.30250219970646686,
+        "predicted_high_acuity": 0.46964380145072937,
+        "calibration_in_the_large": 0.1671416017442625,
+        "auc_high_acuity_ci95": [
+          0.7779988040253686,
+          0.7801615754993917
+        ],
+        "under_triage_rate_ci95": [
+          0.08402914543867793,
+          0.08530484078784435
+        ],
+        "critical_under_triage_rate_ci95": [
+          0.273090286054595,
+          0.2769233105734612
+        ],
+        "calibration_in_the_large_ci95": [
+          0.16631776499021267,
+          0.16832830924967443
+        ]
+      },
+      "groups": {
+        "sex": [
+          {
+            "group": "female",
+            "n": 308357,
+            "n_high_acuity": 82089,
+            "auc_high_acuity": 0.780056692553324,
+            "under_triage_rate": 0.07717677886346021,
+            "critical_under_triage_rate": 0.2853731925105678,
+            "observed_high_acuity": 0.26621416085900435,
+            "predicted_high_acuity": 0.4497683346271515,
+            "calibration_in_the_large": 0.18355417376814714,
+            "auc_high_acuity_ci95": [
+              0.7782560376614382,
+              0.7816050955788544
+            ],
+            "under_triage_rate_ci95": [
+              0.0761704777254935,
+              0.0781952412301326
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.28289286803375874,
+              0.28840553339652875
+            ],
+            "calibration_in_the_large_ci95": [
+              0.18226375421577193,
+              0.18505044031120604
+            ]
+          },
+          {
+            "group": "male",
+            "n": 249672,
+            "n_high_acuity": 86716,
+            "auc_high_acuity": 0.7756279189798175,
+            "under_triage_rate": 0.09393924829376142,
+            "critical_under_triage_rate": 0.2649914663960515,
+            "observed_high_acuity": 0.34731968342465314,
+            "predicted_high_acuity": 0.49419090151786804,
+            "calibration_in_the_large": 0.1468712180932149,
+            "auc_high_acuity_ci95": [
+              0.774042291392676,
+              0.7772300137375528
+            ],
+            "under_triage_rate_ci95": [
+              0.09278413278221026,
+              0.09488088371943991
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.2619847716352986,
+              0.2674474168540221
+            ],
+            "calibration_in_the_large_ci95": [
+              0.14526143385602122,
+              0.1484033569654891
+            ]
+          }
+        ],
+        "age_band": [
+          {
+            "group": "18-44",
+            "n": 241159,
+            "n_high_acuity": 49025,
+            "auc_high_acuity": 0.7946507031810999,
+            "under_triage_rate": 0.08795027347102949,
+            "critical_under_triage_rate": 0.42215196328403876,
+            "observed_high_acuity": 0.20328911630915703,
+            "predicted_high_acuity": 0.3449722230434418,
+            "calibration_in_the_large": 0.14168310673428475,
+            "auc_high_acuity_ci95": [
+              0.7926559399557771,
+              0.7963184235374393
+            ],
+            "under_triage_rate_ci95": [
+              0.08678952475337848,
+              0.08902922967834499
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.418163834264666,
+              0.42746236894003103
+            ],
+            "calibration_in_the_large_ci95": [
+              0.14028017150249286,
+              0.14296441013310474
+            ]
+          },
+          {
+            "group": "45-64",
+            "n": 178939,
+            "n_high_acuity": 58495,
+            "auc_high_acuity": 0.7548410201143424,
+            "under_triage_rate": 0.09459648260021572,
+            "critical_under_triage_rate": 0.286913411402684,
+            "observed_high_acuity": 0.3268991108701848,
+            "predicted_high_acuity": 0.48457470536231995,
+            "calibration_in_the_large": 0.15767559449213514,
+            "auc_high_acuity_ci95": [
+              0.7526260657824985,
+              0.7571742645524436
+            ],
+            "under_triage_rate_ci95": [
+              0.09301787201224998,
+              0.09622902218074315
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.28346672601480216,
+              0.2903267696751246
+            ],
+            "calibration_in_the_large_ci95": [
+              0.15580603626085032,
+              0.15975865113164447
+            ]
+          },
+          {
+            "group": "65-79",
+            "n": 79558,
+            "n_high_acuity": 33551,
+            "auc_high_acuity": 0.7366396961607304,
+            "under_triage_rate": 0.07158299605319389,
+            "critical_under_triage_rate": 0.1665524127447766,
+            "observed_high_acuity": 0.42171748912742907,
+            "predicted_high_acuity": 0.6214877367019653,
+            "calibration_in_the_large": 0.19977024757453626,
+            "auc_high_acuity_ci95": [
+              0.733361150571095,
+              0.7403945218778394
+            ],
+            "under_triage_rate_ci95": [
+              0.06946912944015686,
+              0.07333989039442922
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.16183072390312264,
+              0.17029067782897603
+            ],
+            "calibration_in_the_large_ci95": [
+              0.19687875356137383,
+              0.20325232205176896
+            ]
+          },
+          {
+            "group": "80+",
+            "n": 46521,
+            "n_high_acuity": 21921,
+            "auc_high_acuity": 0.6747873739514731,
+            "under_triage_rate": 0.056533608477891704,
+            "critical_under_triage_rate": 0.11678299347657498,
+            "observed_high_acuity": 0.4712065518797962,
+            "predicted_high_acuity": 0.7253435254096985,
+            "calibration_in_the_large": 0.2541369735299023,
+            "auc_high_acuity_ci95": [
+              0.6699142522533694,
+              0.6797882884895113
+            ],
+            "under_triage_rate_ci95": [
+              0.054628554846198496,
+              0.05875894757206423
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.1127625520303669,
+              0.12089747740986528
+            ],
+            "calibration_in_the_large_ci95": [
+              0.2494094364024283,
+              0.25891346791584363
+            ]
+          },
+          {
+            "group": "missing",
+            "n": 11852,
+            "n_high_acuity": 5813,
+            "auc_high_acuity": 0.646242169176914,
+            "under_triage_rate": 0.06665541680728991,
+            "critical_under_triage_rate": 0.1338379494237055,
+            "observed_high_acuity": 0.49046574417819777,
+            "predicted_high_acuity": 0.7580462694168091,
+            "calibration_in_the_large": 0.2675805252386113,
+            "auc_high_acuity_ci95": [
+              0.6373015806254749,
+              0.6577219369052756
+            ],
+            "under_triage_rate_ci95": [
+              0.06107829902126223,
+              0.07047333783327708
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.12254768247661935,
+              0.1401934270452451
+            ],
+            "calibration_in_the_large_ci95": [
+              0.25861933717615415,
+              0.27561330203264905
+            ]
+          }
+        ],
+        "race_group": [
+          {
+            "group": "asian",
+            "n": 5643,
+            "n_high_acuity": 1485,
+            "auc_high_acuity": 0.7204844662757122,
+            "under_triage_rate": 0.09569377990430622,
+            "critical_under_triage_rate": 0.35622895622895623,
+            "observed_high_acuity": 0.2631578947368421,
+            "predicted_high_acuity": 0.46402788162231445,
+            "calibration_in_the_large": 0.20086998688547236,
+            "auc_high_acuity_ci95": [
+              0.7064543419951713,
+              0.7372022411688445
+            ],
+            "under_triage_rate_ci95": [
+              0.08938950912635123,
+              0.10501063264221158
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.33295785979062287,
+              0.37812799710861966
+            ],
+            "calibration_in_the_large_ci95": [
+              0.18985013782743043,
+              0.21407887565565195
+            ]
+          },
+          {
+            "group": "black",
+            "n": 154890,
+            "n_high_acuity": 40386,
+            "auc_high_acuity": 0.7959982664570828,
+            "under_triage_rate": 0.07937245787332946,
+            "critical_under_triage_rate": 0.299930669043728,
+            "observed_high_acuity": 0.2607398799147782,
+            "predicted_high_acuity": 0.4227617084980011,
+            "calibration_in_the_large": 0.1620218285832229,
+            "auc_high_acuity_ci95": [
+              0.7937654183497936,
+              0.797589735906279
+            ],
+            "under_triage_rate_ci95": [
+              0.07811027180579766,
+              0.08055119762412034
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.2961155577143479,
+              0.303846204463486
+            ],
+            "calibration_in_the_large_ci95": [
+              0.16019442893487257,
+              0.16390162252220167
+            ]
+          },
+          {
+            "group": "hispanic",
+            "n": 93241,
+            "n_high_acuity": 22338,
+            "auc_high_acuity": 0.8073584768357772,
+            "under_triage_rate": 0.08907025879173325,
+            "critical_under_triage_rate": 0.36484913600143254,
+            "observed_high_acuity": 0.2395727201552965,
+            "predicted_high_acuity": 0.3737064003944397,
+            "calibration_in_the_large": 0.1341336802391432,
+            "auc_high_acuity_ci95": [
+              0.8049317449489182,
+              0.810064692509863
+            ],
+            "under_triage_rate_ci95": [
+              0.08733282568827018,
+              0.09096776096352463
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.35859243181033923,
+              0.3714882253223369
+            ],
+            "calibration_in_the_large_ci95": [
+              0.1319185907149635,
+              0.13639308845617557
+            ]
+          },
+          {
+            "group": "other",
+            "n": 14237,
+            "n_high_acuity": 3783,
+            "auc_high_acuity": 0.7911594725550416,
+            "under_triage_rate": 0.09229472501229191,
+            "critical_under_triage_rate": 0.3402061855670103,
+            "observed_high_acuity": 0.26571609187328793,
+            "predicted_high_acuity": 0.4129522740840912,
+            "calibration_in_the_large": 0.14723618221080326,
+            "auc_high_acuity_ci95": [
+              0.784424865725875,
+              0.799726029052935
+            ],
+            "under_triage_rate_ci95": [
+              0.08824717285945073,
+              0.09759956451499614
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.32833316654584743,
+              0.3544021118779729
+            ],
+            "calibration_in_the_large_ci95": [
+              0.13902839154717817,
+              0.15447413573669416
+            ]
+          },
+          {
+            "group": "unknown",
+            "n": 2835,
+            "n_high_acuity": 828,
+            "auc_high_acuity": 0.776413591078568,
+            "under_triage_rate": 0.08959435626102293,
+            "critical_under_triage_rate": 0.3007246376811594,
+            "observed_high_acuity": 0.2920634920634921,
+            "predicted_high_acuity": 0.45110082626342773,
+            "calibration_in_the_large": 0.15903733419993565,
+            "auc_high_acuity_ci95": [
+              0.7611644992975319,
+              0.7940348347936624
+            ],
+            "under_triage_rate_ci95": [
+              0.08218694885361552,
+              0.09772486772486773
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.27470972537605537,
+              0.32431288748928033
+            ],
+            "calibration_in_the_large_ci95": [
+              0.1432309353877207,
+              0.1712976529726486
+            ]
+          },
+          {
+            "group": "white",
+            "n": 287183,
+            "n_high_acuity": 99985,
+            "auc_high_acuity": 0.7543241970381925,
+            "under_triage_rate": 0.08546815096993902,
+            "critical_under_triage_rate": 0.24080612091813772,
+            "observed_high_acuity": 0.34815779485554504,
+            "predicted_high_acuity": 0.5291816592216492,
+            "calibration_in_the_large": 0.18102386436610413,
+            "auc_high_acuity_ci95": [
+              0.7525492533123579,
+              0.7560745904733672
+            ],
+            "under_triage_rate_ci95": [
+              0.08452841916130133,
+              0.08647090879334779
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.23843337253001445,
+              0.2440288922728217
+            ],
+            "calibration_in_the_large_ci95": [
+              0.17935984380093395,
+              0.18231601822827798
+            ]
+          }
+        ],
+        "arrival": [
+          {
+            "group": "ambulance",
+            "n": 189681,
+            "n_high_acuity": 98673,
+            "auc_high_acuity": 0.6120598562420507,
+            "under_triage_rate": 0.09485926371117824,
+            "critical_under_triage_rate": 0.17868109817275243,
+            "observed_high_acuity": 0.5202049757223971,
+            "predicted_high_acuity": 0.7202164530754089,
+            "calibration_in_the_large": 0.20001147735301184,
+            "auc_high_acuity_ci95": [
+              0.6100227606209241,
+              0.614629903572031
+            ],
+            "under_triage_rate_ci95": [
+              0.09319067276110944,
+              0.09628850543807761
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.1755155526582697,
+              0.1810770132836133
+            ],
+            "calibration_in_the_large_ci95": [
+              0.19789815319235005,
+              0.20229634748750017
+            ]
+          },
+          {
+            "group": "other",
+            "n": 6952,
+            "n_high_acuity": 3739,
+            "auc_high_acuity": 0.7525387677284221,
+            "under_triage_rate": 0.09680667433831991,
+            "critical_under_triage_rate": 0.1700989569403584,
+            "observed_high_acuity": 0.5378308400460299,
+            "predicted_high_acuity": 0.6566382646560669,
+            "calibration_in_the_large": 0.11880742461003702,
+            "auc_high_acuity_ci95": [
+              0.7412253032696157,
+              0.7623779813825733
+            ],
+            "under_triage_rate_ci95": [
+              0.09138737054085155,
+              0.10443757192174913
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.16111596010246765,
+              0.18328310971500703
+            ],
+            "calibration_in_the_large_ci95": [
+              0.10829587270290314,
+              0.1307455083048796
+            ]
+          },
+          {
+            "group": "unknown",
+            "n": 20799,
+            "n_high_acuity": 704,
+            "auc_high_acuity": 0.698687131014047,
+            "under_triage_rate": 0.006586855137266215,
+            "critical_under_triage_rate": 0.1747159090909091,
+            "observed_high_acuity": 0.0338477811433242,
+            "predicted_high_acuity": 0.6492918729782104,
+            "calibration_in_the_large": 0.6154440918348862,
+            "auc_high_acuity_ci95": [
+              0.6786454838462956,
+              0.7171507196377153
+            ],
+            "under_triage_rate_ci95": [
+              0.005503870378383576,
+              0.0076926775325736815
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.14826801814259638,
+              0.2050978236669264
+            ],
+            "calibration_in_the_large_ci95": [
+              0.6116248651205579,
+              0.6208936917659462
+            ]
+          },
+          {
+            "group": "walk_in",
+            "n": 340597,
+            "n_high_acuity": 65689,
+            "auc_high_acuity": 0.8118878513656382,
+            "under_triage_rate": 0.08352686606165058,
+            "critical_under_triage_rate": 0.42647931921630716,
+            "observed_high_acuity": 0.19286429416583234,
+            "predicted_high_acuity": 0.3153108060359955,
+            "calibration_in_the_large": 0.12244651187016314,
+            "auc_high_acuity_ci95": [
+              0.809691377798162,
+              0.8133547349299071
+            ],
+            "under_triage_rate_ci95": [
+              0.08252986667527899,
+              0.08447211807502708
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.42317790546630196,
+              0.43017443389916454
+            ],
+            "calibration_in_the_large_ci95": [
+              0.12114783580771014,
+              0.12366620785407975
+            ]
+          }
+        ],
+        "site": [
+          {
+            "group": "yale_a",
+            "n": 320033,
+            "n_high_acuity": 125873,
+            "auc_high_acuity": 0.7859627177962982,
+            "under_triage_rate": 0.12090628153971622,
+            "critical_under_triage_rate": 0.3019074781724437,
+            "observed_high_acuity": 0.39331256464177133,
+            "predicted_high_acuity": 0.4780622124671936,
+            "calibration_in_the_large": 0.08474964782542227,
+            "auc_high_acuity_ci95": [
+              0.7844446144737439,
+              0.7873735687988281
+            ],
+            "under_triage_rate_ci95": [
+              0.11987466917474135,
+              0.12213099899072907
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.29983636860901747,
+              0.30441292447384427
+            ],
+            "calibration_in_the_large_ci95": [
+              0.08334113261396864,
+              0.0864829450293175
+            ]
+          },
+          {
+            "group": "yale_b",
+            "n": 166335,
+            "n_high_acuity": 39180,
+            "auc_high_acuity": 0.7794619213960108,
+            "under_triage_rate": 0.045336219075961165,
+            "critical_under_triage_rate": 0.19002041858090862,
+            "observed_high_acuity": 0.2355487419965732,
+            "predicted_high_acuity": 0.49908745288848877,
+            "calibration_in_the_large": 0.2635387108919156,
+            "auc_high_acuity_ci95": [
+              0.7768263315436862,
+              0.781872828393183
+            ],
+            "under_triage_rate_ci95": [
+              0.0442919409625154,
+              0.04641701986954039
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.18661875239522466,
+              0.19405996952767665
+            ],
+            "calibration_in_the_large_ci95": [
+              0.2615810044807466,
+              0.265671906076298
+            ]
+          },
+          {
+            "group": "yale_c",
+            "n": 71661,
+            "n_high_acuity": 3752,
+            "auc_high_acuity": 0.8185617775807529,
+            "under_triage_rate": 0.014191819818311215,
+            "critical_under_triage_rate": 0.2553304904051173,
+            "observed_high_acuity": 0.052357628277584736,
+            "predicted_high_acuity": 0.3637048602104187,
+            "calibration_in_the_large": 0.311347231932834,
+            "auc_high_acuity_ci95": [
+              0.8132196726230518,
+              0.8242988697289041
+            ],
+            "under_triage_rate_ci95": [
+              0.013367103445388705,
+              0.014924784750422125
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.24491015270036298,
+              0.2657353702679761
+            ],
+            "calibration_in_the_large_ci95": [
+              0.3091089024002899,
+              0.31461454688354057
+            ]
+          }
+        ]
+      }
+    },
+    "harmonised_no_meds_missaug|yale": {
+      "temperature": 1.015007490022151,
+      "overall": {
+        "group": "all",
+        "n": 558029,
+        "n_high_acuity": 168805,
+        "auc_high_acuity": 0.8116656110206273,
+        "under_triage_rate": 0.13349843825320906,
+        "critical_under_triage_rate": 0.41773051746097567,
+        "observed_high_acuity": 0.30250219970646686,
+        "predicted_high_acuity": 0.3654954731464386,
+        "calibration_in_the_large": 0.06299327343997174,
+        "auc_high_acuity_ci95": [
+          0.8100994997715814,
+          0.8125402410993041
+        ],
+        "under_triage_rate_ci95": [
+          0.132759632563899,
+          0.13434655725777692
+        ],
+        "critical_under_triage_rate_ci95": [
+          0.41548774690654866,
+          0.42034778053685234
+        ],
+        "calibration_in_the_large_ci95": [
+          0.06224253825272912,
+          0.06394617820677681
+        ]
+      },
+      "groups": {
+        "sex": [
+          {
+            "group": "female",
+            "n": 308357,
+            "n_high_acuity": 82089,
+            "auc_high_acuity": 0.8153219159561335,
+            "under_triage_rate": 0.12031508932827858,
+            "critical_under_triage_rate": 0.4300819841878936,
+            "observed_high_acuity": 0.26621416085900435,
+            "predicted_high_acuity": 0.34441497921943665,
+            "calibration_in_the_large": 0.0782008183604323,
+            "auc_high_acuity_ci95": [
+              0.813823776856066,
+              0.8170318151782112
+            ],
+            "under_triage_rate_ci95": [
+              0.1191673125630357,
+              0.12140643799232707
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.425956441694489,
+              0.432777149514384
+            ],
+            "calibration_in_the_large_ci95": [
+              0.0769129454009036,
+              0.0795378933651435
+            ]
+          },
+          {
+            "group": "male",
+            "n": 249672,
+            "n_high_acuity": 86716,
+            "auc_high_acuity": 0.8034227718605667,
+            "under_triage_rate": 0.1497805120317857,
+            "critical_under_triage_rate": 0.40603810138844043,
+            "observed_high_acuity": 0.34731968342465314,
+            "predicted_high_acuity": 0.3915309011936188,
+            "calibration_in_the_large": 0.04421121776896564,
+            "auc_high_acuity_ci95": [
+              0.8021845523209477,
+              0.8046387784299629
+            ],
+            "under_triage_rate_ci95": [
+              0.14849552613028294,
+              0.1508835592297094
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.4028288064549175,
+              0.4092727950762374
+            ],
+            "calibration_in_the_large_ci95": [
+              0.042822189832549006,
+              0.04572436815235937
+            ]
+          }
+        ],
+        "age_band": [
+          {
+            "group": "18-44",
+            "n": 241159,
+            "n_high_acuity": 49025,
+            "auc_high_acuity": 0.8205059802650163,
+            "under_triage_rate": 0.126422816482072,
+            "critical_under_triage_rate": 0.6060989291177971,
+            "observed_high_acuity": 0.20328911630915703,
+            "predicted_high_acuity": 0.26500147581100464,
+            "calibration_in_the_large": 0.06171235950184761,
+            "auc_high_acuity_ci95": [
+              0.818827576219576,
+              0.8222709497428323
+            ],
+            "under_triage_rate_ci95": [
+              0.12517208563644733,
+              0.12752706720462434
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.6021326990304509,
+              0.6120802982494491
+            ],
+            "calibration_in_the_large_ci95": [
+              0.06028606508463469,
+              0.06316779817453912
+            ]
+          },
+          {
+            "group": "45-64",
+            "n": 178939,
+            "n_high_acuity": 58495,
+            "auc_high_acuity": 0.7840457279601504,
+            "under_triage_rate": 0.1432778768183571,
+            "critical_under_triage_rate": 0.41866826224463627,
+            "observed_high_acuity": 0.3268991108701848,
+            "predicted_high_acuity": 0.381034255027771,
+            "calibration_in_the_large": 0.05413514415758619,
+            "auc_high_acuity_ci95": [
+              0.7821739525422194,
+              0.7869095525940994
+            ],
+            "under_triage_rate_ci95": [
+              0.14173670915786946,
+              0.14489923940560748
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.41468206195141216,
+              0.42260188864135734
+            ],
+            "calibration_in_the_large_ci95": [
+              0.05228218246871931,
+              0.05632505114145599
+            ]
+          },
+          {
+            "group": "65-79",
+            "n": 79558,
+            "n_high_acuity": 33551,
+            "auc_high_acuity": 0.7800459817441232,
+            "under_triage_rate": 0.1288996706805098,
+            "critical_under_triage_rate": 0.2725403117641799,
+            "observed_high_acuity": 0.42171748912742907,
+            "predicted_high_acuity": 0.49324342608451843,
+            "calibration_in_the_large": 0.07152593695708936,
+            "auc_high_acuity_ci95": [
+              0.7769617891021997,
+              0.7829997832118268
+            ],
+            "under_triage_rate_ci95": [
+              0.12678548983131804,
+              0.13118102516403127
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.2678317800583373,
+              0.27709235434882373
+            ],
+            "calibration_in_the_large_ci95": [
+              0.06891346212952514,
+              0.07458043435019134
+            ]
+          },
+          {
+            "group": "80+",
+            "n": 46521,
+            "n_high_acuity": 21921,
+            "auc_high_acuity": 0.7434847714427603,
+            "under_triage_rate": 0.12667397519399842,
+            "critical_under_triage_rate": 0.23370284202363031,
+            "observed_high_acuity": 0.4712065518797962,
+            "predicted_high_acuity": 0.5609915256500244,
+            "calibration_in_the_large": 0.0897849737702282,
+            "auc_high_acuity_ci95": [
+              0.7388497937227104,
+              0.7475125101882837
+            ],
+            "under_triage_rate_ci95": [
+              0.12326691171728897,
+              0.1299434663915221
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.22821949217360596,
+              0.23948882608796196
+            ],
+            "calibration_in_the_large_ci95": [
+              0.0848621520583201,
+              0.09486365922973951
+            ]
+          },
+          {
+            "group": "missing",
+            "n": 11852,
+            "n_high_acuity": 5813,
+            "auc_high_acuity": 0.7205805335449744,
+            "under_triage_rate": 0.18747890651366858,
+            "critical_under_triage_rate": 0.35162566660932393,
+            "observed_high_acuity": 0.49046574417819777,
+            "predicted_high_acuity": 0.550822377204895,
+            "calibration_in_the_large": 0.06035663302669725,
+            "auc_high_acuity_ci95": [
+              0.71296049331794,
+              0.7300397564929261
+            ],
+            "under_triage_rate_ci95": [
+              0.18180053999325008,
+              0.1947941275734053
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.34036588489590125,
+              0.36300716100213387
+            ],
+            "calibration_in_the_large_ci95": [
+              0.052252513248193036,
+              0.06693741475161855
+            ]
+          }
+        ],
+        "race_group": [
+          {
+            "group": "asian",
+            "n": 5643,
+            "n_high_acuity": 1485,
+            "auc_high_acuity": 0.7760683636104511,
+            "under_triage_rate": 0.14371788055998583,
+            "critical_under_triage_rate": 0.5185185185185185,
+            "observed_high_acuity": 0.2631578947368421,
+            "predicted_high_acuity": 0.33894747495651245,
+            "calibration_in_the_large": 0.07578958021967036,
+            "auc_high_acuity_ci95": [
+              0.7641104124353497,
+              0.7910389083893312
+            ],
+            "under_triage_rate_ci95": [
+              0.13483962431330854,
+              0.15444355839092683
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.48879814325943555,
+              0.5414293709877542
+            ],
+            "calibration_in_the_large_ci95": [
+              0.06652949914381096,
+              0.0849810520902965
+            ]
+          },
+          {
+            "group": "black",
+            "n": 154890,
+            "n_high_acuity": 40386,
+            "auc_high_acuity": 0.8241054138080691,
+            "under_triage_rate": 0.121034282393957,
+            "critical_under_triage_rate": 0.4420096072896548,
+            "observed_high_acuity": 0.2607398799147782,
+            "predicted_high_acuity": 0.3309178650379181,
+            "calibration_in_the_large": 0.07017798512313989,
+            "auc_high_acuity_ci95": [
+              0.8221139196689629,
+              0.8261785992973203
+            ],
+            "under_triage_rate_ci95": [
+              0.119518852088579,
+              0.1226725418038608
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.43639520816992616,
+              0.4468440832101965
+            ],
+            "calibration_in_the_large_ci95": [
+              0.06868458938062579,
+              0.07201843143026081
+            ]
+          },
+          {
+            "group": "hispanic",
+            "n": 93241,
+            "n_high_acuity": 22338,
+            "auc_high_acuity": 0.8238874571769869,
+            "under_triage_rate": 0.1267575422829013,
+            "critical_under_triage_rate": 0.5103858895156236,
+            "observed_high_acuity": 0.2395727201552965,
+            "predicted_high_acuity": 0.30060887336730957,
+            "calibration_in_the_large": 0.06103615321201308,
+            "auc_high_acuity_ci95": [
+              0.821173281711534,
+              0.8265922004774592
+            ],
+            "under_triage_rate_ci95": [
+              0.12438465910919017,
+              0.1286003474866207
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.504630476901682,
+              0.517138530047094
+            ],
+            "calibration_in_the_large_ci95": [
+              0.058622851377365004,
+              0.06332000863143482
+            ]
+          },
+          {
+            "group": "other",
+            "n": 14237,
+            "n_high_acuity": 3783,
+            "auc_high_acuity": 0.8153365491132912,
+            "under_triage_rate": 0.1365456205661305,
+            "critical_under_triage_rate": 0.49246629659000796,
+            "observed_high_acuity": 0.26571609187328793,
+            "predicted_high_acuity": 0.3225248157978058,
+            "calibration_in_the_large": 0.05680872392451786,
+            "auc_high_acuity_ci95": [
+              0.8079276259410898,
+              0.8229290674913899
+            ],
+            "under_triage_rate_ci95": [
+              0.13143042775865701,
+              0.14343962913535155
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.47729570981869407,
+              0.5120610682008309
+            ],
+            "calibration_in_the_large_ci95": [
+              0.04966661770543315,
+              0.06325856075381608
+            ]
+          },
+          {
+            "group": "unknown",
+            "n": 2835,
+            "n_high_acuity": 828,
+            "auc_high_acuity": 0.804474797147183,
+            "under_triage_rate": 0.1439153439153439,
+            "critical_under_triage_rate": 0.4613526570048309,
+            "observed_high_acuity": 0.2920634920634921,
+            "predicted_high_acuity": 0.34447506070137024,
+            "calibration_in_the_large": 0.05241156863787816,
+            "auc_high_acuity_ci95": [
+              0.7886717019972707,
+              0.8198727004387318
+            ],
+            "under_triage_rate_ci95": [
+              0.1326278659611993,
+              0.1554232804232804
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.43377297057003655,
+              0.49671268573963184
+            ],
+            "calibration_in_the_large_ci95": [
+              0.03893752565275632,
+              0.06472819239873524
+            ]
+          },
+          {
+            "group": "white",
+            "n": 287183,
+            "n_high_acuity": 99985,
+            "auc_high_acuity": 0.7951485281473403,
+            "under_triage_rate": 0.14195478144597695,
+            "critical_under_triage_rate": 0.3825373806070911,
+            "observed_high_acuity": 0.34815779485554504,
+            "predicted_high_acuity": 0.4080710709095001,
+            "calibration_in_the_large": 0.05991327605395508,
+            "auc_high_acuity_ci95": [
+              0.7933066256220687,
+              0.7971028503074807
+            ],
+            "under_triage_rate_ci95": [
+              0.140945059422041,
+              0.14334701218386883
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3801685890547084,
+              0.3854770584658561
+            ],
+            "calibration_in_the_large_ci95": [
+              0.058596467172944304,
+              0.06134441632254027
+            ]
+          }
+        ],
+        "arrival": [
+          {
+            "group": "ambulance",
+            "n": 189681,
+            "n_high_acuity": 98673,
+            "auc_high_acuity": 0.6879589841465765,
+            "under_triage_rate": 0.19442115973661042,
+            "critical_under_triage_rate": 0.34095446576064375,
+            "observed_high_acuity": 0.5202049757223971,
+            "predicted_high_acuity": 0.5480590462684631,
+            "calibration_in_the_large": 0.027854070546066034,
+            "auc_high_acuity_ci95": [
+              0.6858684673474114,
+              0.690945830632541
+            ],
+            "under_triage_rate_ci95": [
+              0.19227729714626135,
+              0.19592170538957512
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3377404159324426,
+              0.34371804766971303
+            ],
+            "calibration_in_the_large_ci95": [
+              0.026065998702862535,
+              0.030170579991212667
+            ]
+          },
+          {
+            "group": "other",
+            "n": 6952,
+            "n_high_acuity": 3739,
+            "auc_high_acuity": 0.7668924810422224,
+            "under_triage_rate": 0.27128883774453394,
+            "critical_under_triage_rate": 0.4664348756351966,
+            "observed_high_acuity": 0.5378308400460299,
+            "predicted_high_acuity": 0.45083463191986084,
+            "calibration_in_the_large": -0.08699620812616904,
+            "auc_high_acuity_ci95": [
+              0.7585784182170259,
+              0.7762811944712915
+            ],
+            "under_triage_rate_ci95": [
+              0.26219073647871116,
+              0.2807141829689298
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.4529078891541383,
+              0.48143550221975284
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.0978577973344658,
+              -0.07702489956630389
+            ]
+          },
+          {
+            "group": "unknown",
+            "n": 20799,
+            "n_high_acuity": 704,
+            "auc_high_acuity": 0.8041034489583568,
+            "under_triage_rate": 0.010240876965238713,
+            "critical_under_triage_rate": 0.2727272727272727,
+            "observed_high_acuity": 0.0338477811433242,
+            "predicted_high_acuity": 0.3862459659576416,
+            "calibration_in_the_large": 0.3523981848143174,
+            "auc_high_acuity_ci95": [
+              0.7861010101359537,
+              0.8193790099552579
+            ],
+            "under_triage_rate_ci95": [
+              0.008867012837155632,
+              0.011516178662435693
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.24247187101264356,
+              0.3112240222690964
+            ],
+            "calibration_in_the_large_ci95": [
+              0.349567842149088,
+              0.3558253928847746
+            ]
+          },
+          {
+            "group": "walk_in",
+            "n": 340597,
+            "n_high_acuity": 65689,
+            "auc_high_acuity": 0.8208088481864779,
+            "under_triage_rate": 0.10428453568293321,
+            "critical_under_triage_rate": 0.5318394251701198,
+            "observed_high_acuity": 0.19286429416583234,
+            "predicted_high_acuity": 0.26081544160842896,
+            "calibration_in_the_large": 0.06795114744259662,
+            "auc_high_acuity_ci95": [
+              0.8188248537659234,
+              0.8222011786825678
+            ],
+            "under_triage_rate_ci95": [
+              0.10320877752886844,
+              0.10539325067455087
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.5274332701046263,
+              0.5359528373017878
+            ],
+            "calibration_in_the_large_ci95": [
+              0.06676933183695938,
+              0.06903057954125359
+            ]
+          }
+        ],
+        "site": [
+          {
+            "group": "yale_a",
+            "n": 320033,
+            "n_high_acuity": 125873,
+            "auc_high_acuity": 0.8095371086960722,
+            "under_triage_rate": 0.18009705249146182,
+            "critical_under_triage_rate": 0.43136335830559375,
+            "observed_high_acuity": 0.39331256464177133,
+            "predicted_high_acuity": 0.3869135081768036,
+            "calibration_in_the_large": -0.006399056464967745,
+            "auc_high_acuity_ci95": [
+              0.8080717882037721,
+              0.8111734084056235
+            ],
+            "under_triage_rate_ci95": [
+              0.17855244615399038,
+              0.18151815594016868
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.4289295498399139,
+              0.4339393193063498
+            ],
+            "calibration_in_the_large_ci95": [
+              -0.007624853959587223,
+              -0.0048658575133088255
+            ]
+          },
+          {
+            "group": "yale_b",
+            "n": 166335,
+            "n_high_acuity": 39180,
+            "auc_high_acuity": 0.8132825974031084,
+            "under_triage_rate": 0.09251811104097153,
+            "critical_under_triage_rate": 0.3778713629402756,
+            "observed_high_acuity": 0.2355487419965732,
+            "predicted_high_acuity": 0.36298632621765137,
+            "calibration_in_the_large": 0.12743758422107818,
+            "auc_high_acuity_ci95": [
+              0.8108246901456171,
+              0.8155466917008347
+            ],
+            "under_triage_rate_ci95": [
+              0.0910868127573872,
+              0.0938894399855713
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3736307328418934,
+              0.38267338757416086
+            ],
+            "calibration_in_the_large_ci95": [
+              0.12550140203928523,
+              0.12917817269484644
+            ]
+          },
+          {
+            "group": "yale_c",
+            "n": 71661,
+            "n_high_acuity": 3752,
+            "auc_high_acuity": 0.83599653505957,
+            "under_triage_rate": 0.02051324988487462,
+            "critical_under_triage_rate": 0.3765991471215352,
+            "observed_high_acuity": 0.052357628277584736,
+            "predicted_high_acuity": 0.27566805481910706,
+            "calibration_in_the_large": 0.22331042654152233,
+            "auc_high_acuity_ci95": [
+              0.831091019710899,
+              0.8419437312584952
+            ],
+            "under_triage_rate_ci95": [
+              0.01952038068126317,
+              0.021396575543182483
+            ],
+            "critical_under_triage_rate_ci95": [
+              0.3649130468413294,
+              0.38971720281309746
+            ],
+            "calibration_in_the_large_ci95": [
+              0.22152611302554642,
+              0.22557608284124495
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

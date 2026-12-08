@@ -34,7 +34,7 @@ pipeline gets an internal AUC of 0.736 (0.732 to 0.739).
 - Over-triage to ESI 1: the model predicts ESI 1 for 24% of Yale visits, but
   only 0.9% are ESI 1. Calibration collapses (top-label ECE 0.263 against
   0.007 internally).
-- Working hypothesis (not yet tested): missingness shift. In MIMIC, triage
+- Working hypothesis, since confirmed in `reports/shift/` (milestone 3): missingness shift. In MIMIC, triage
   vitals are missing for about 3% of visits, often the most critical patients
   who go straight to resuscitation. In Yale, vitals are missing for about 30%
   of all visits. A model that learned "missing vitals means ESI 1" will
