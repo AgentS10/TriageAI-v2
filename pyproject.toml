@@ -1,0 +1,11 @@
+[project]
+name = "triage-v2"
+version = "0.1.0"
+description = "Reproducible ESI triage modelling with external validation, calibration and fairness checks"
+requires-python = ">=3.11"
+authors = [{ name = "M.S.M. Sajidh" }]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

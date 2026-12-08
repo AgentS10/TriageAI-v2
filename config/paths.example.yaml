@@ -1,0 +1,15 @@
+# Copy to config/paths.local.yaml (git-ignored) and edit.
+# Keep every data path OUTSIDE this repository.
+
+# MIMIC-IV-ED v2.2 `ed` folder (triage.csv, edstays.csv, medrecon.csv)
+mimic_ed_dir: D:/path/to/mimic-iv-ed-2.2/ed
+
+# MIMIC-IV v2.2 hosp/patients.csv(.gz). Optional: without it, age is
+# unavailable for MIMIC and the age feature is dropped (never imputed).
+mimic_patients: D:/path/to/mimiciv/2.2/hosp/patients.csv.gz
+
+# Yale ED triage dataset (Hong et al. 2018), file 5v_cleandf.rdata
+yale_rdata: D:/path/to/5v_cleandf.rdata
+
+# Where derived cohorts and trained models are written
+work_dir: D:/path/outside/repo/TriageAI-v2-data

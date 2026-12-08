@@ -1,0 +1,35 @@
+# ---- Data protection --------------------------------------------------------
+# MIMIC-IV / MIMIC-IV-ED are under the PhysioNet Credentialed Health Data
+# License. Raw data, derived row-level data and trained models must never be
+# committed. Keep them in the data folder set in config/paths.local.yaml,
+# which lives outside this repository.
+*.csv
+*.csv.gz
+*.parquet
+*.feather
+*.rdata
+*.RData
+*.rds
+*.pkl
+*.joblib
+*.ubj
+*.json.gz
+data/
+models/
+mimic*/
+physionet*/
+# Aggregate results are allowed only under reports/ (checked by tests).
+!reports/**/*.csv
+
+# Local config (holds machine paths)
+config/paths.local.yaml
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Notes kept outside git
+SESSION-NOTES/

@@ -1,0 +1,41 @@
+# Fixed experiment settings. Changing anything here changes results, so the
+# file is hashed into every results file.
+
+seed: 20261208
+
+split:
+  # Patient-level split by salted hash of the patient id. Every visit of a
+  # patient lands in the same partition, independent of row order.
+  salt: "triageai-v2"
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+model:
+  n_estimators: 2000          # upper bound; early stopping on validation
+  early_stopping_rounds: 50
+  learning_rate: 0.05
+  max_depth: 6
+  min_child_weight: 5
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  tree_method: hist
+
+evaluation:
+  bootstrap_reps: 200
+  ece_bins: 15
+
+# Feature sets. Names refer to columns of the harmonised cohort tables.
+feature_sets:
+  # What v1 effectively used: vitals, pain, sex, complaint. (v1's age, GCS
+  # and medication flags were constants and carried no information.)
+  v1_equivalent: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, pain, sex_male, cc_v1]
+  # Features recorded at triage at BOTH sites. Used for external validation.
+  harmonised: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, age, sex_male,
+               arrival, cc, med_anticoagulant, med_antidiabetic]
+  harmonised_no_meds: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, age, sex_male,
+                       arrival, cc]
+  # MIMIC-only: adds pain, which the Yale dataset does not have.
+  mimic_full: [heart_rate, sbp, dbp, resp_rate, spo2, temperature, pain, age, sex_male,
+               arrival, cc, med_anticoagulant, med_antidiabetic]

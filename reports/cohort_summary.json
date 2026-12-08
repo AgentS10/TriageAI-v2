@@ -1,0 +1,537 @@
+{
+  "generated_utc": "2026-12-08T14:26:15+00:00",
+  "experiment_hash": "b4241291094d",
+  "mimic": {
+    "flow": {
+      "triage_rows": 425087,
+      "excluded_missing_or_invalid_esi": 6987,
+      "stays_with_medrecon": 305273,
+      "age_source": "unavailable (patients.csv not provided)",
+      "age_missing": 418100,
+      "final_rows": 418100,
+      "patients": 201252
+    },
+    "partitions": {
+      "test": {
+        "visits": 62666,
+        "patients": 30246
+      },
+      "train": {
+        "visits": 292117,
+        "patients": 140720
+      },
+      "validation": {
+        "visits": 63317,
+        "patients": 30286
+      }
+    },
+    "by_partition": {
+      "test": {
+        "n": 62666,
+        "esi_distribution": {
+          "1": 0.0599,
+          "2": 0.3366,
+          "3": 0.5353,
+          "4": 0.066,
+          "5": 0.0022
+        },
+        "missing_fraction": {
+          "heart_rate": 0.026,
+          "sbp": 0.0287,
+          "dbp": 0.0318,
+          "resp_rate": 0.0334,
+          "spo2": 0.0347,
+          "temperature": 0.0424,
+          "pain": 0.0836,
+          "age": 1.0,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 84.0,
+          "sbp": 133.0,
+          "dbp": 77.0,
+          "resp_rate": 18.0,
+          "spo2": 99.0,
+          "temperature": 36.67,
+          "pain": 4.0,
+          "age": null
+        },
+        "sex_male_fraction": 0.4528,
+        "arrival": {
+          "walk_in": 0.5952,
+          "ambulance": 0.3666,
+          "unknown": 0.0351,
+          "other": 0.0031
+        },
+        "cc": {
+          "other": 0.1645,
+          "abdominal_pain": 0.127,
+          "chest_pain": 0.0765,
+          "trauma_injury": 0.0761,
+          "limb_pain": 0.0714,
+          "dyspnoea": 0.0531,
+          "fall": 0.0503,
+          "weakness_neuro": 0.0433,
+          "gi_symptoms": 0.0431,
+          "dizziness_syncope": 0.0417,
+          "fever_infection": 0.0387,
+          "psychiatric": 0.0375,
+          "intoxication_substance": 0.0292,
+          "headache": 0.029,
+          "back_pain": 0.0282,
+          "altered_mental_status": 0.027,
+          "gu_obgyn": 0.0207,
+          "cardiac_other": 0.0145,
+          "skin": 0.0118,
+          "seizure": 0.0098,
+          "allergic_reaction": 0.0066
+        },
+        "med_anticoagulant_fraction": 0.0819,
+        "med_antidiabetic_fraction": 0.1435,
+        "race_group": {
+          "white": 0.5854,
+          "black": 0.2105,
+          "hispanic": 0.0854,
+          "other": 0.0611,
+          "asian": 0.0423,
+          "unknown": 0.0153
+        }
+      },
+      "train": {
+        "n": 292117,
+        "esi_distribution": {
+          "1": 0.0569,
+          "2": 0.3329,
+          "3": 0.5392,
+          "4": 0.0683,
+          "5": 0.0026
+        },
+        "missing_fraction": {
+          "heart_rate": 0.0246,
+          "sbp": 0.0278,
+          "dbp": 0.0306,
+          "resp_rate": 0.0324,
+          "spo2": 0.0332,
+          "temperature": 0.0407,
+          "pain": 0.0768,
+          "age": 1.0,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 84.0,
+          "sbp": 133.0,
+          "dbp": 77.0,
+          "resp_rate": 18.0,
+          "spo2": 99.0,
+          "temperature": 36.67,
+          "pain": 4.0,
+          "age": null
+        },
+        "sex_male_fraction": 0.4569,
+        "arrival": {
+          "walk_in": 0.6033,
+          "ambulance": 0.3597,
+          "unknown": 0.0341,
+          "other": 0.0029
+        },
+        "cc": {
+          "other": 0.1639,
+          "abdominal_pain": 0.131,
+          "trauma_injury": 0.0778,
+          "chest_pain": 0.0764,
+          "limb_pain": 0.0744,
+          "dyspnoea": 0.05,
+          "fall": 0.0475,
+          "gi_symptoms": 0.0435,
+          "fever_infection": 0.0417,
+          "weakness_neuro": 0.0417,
+          "dizziness_syncope": 0.0416,
+          "psychiatric": 0.038,
+          "headache": 0.0295,
+          "back_pain": 0.0286,
+          "intoxication_substance": 0.0276,
+          "altered_mental_status": 0.0247,
+          "gu_obgyn": 0.02,
+          "cardiac_other": 0.0141,
+          "skin": 0.0117,
+          "seizure": 0.01,
+          "allergic_reaction": 0.0064
+        },
+        "med_anticoagulant_fraction": 0.0791,
+        "med_antidiabetic_fraction": 0.1444,
+        "race_group": {
+          "white": 0.577,
+          "black": 0.2239,
+          "hispanic": 0.0808,
+          "other": 0.059,
+          "asian": 0.0445,
+          "unknown": 0.0147
+        }
+      },
+      "validation": {
+        "n": 63317,
+        "esi_distribution": {
+          "1": 0.0576,
+          "2": 0.3327,
+          "3": 0.537,
+          "4": 0.0695,
+          "5": 0.0031
+        },
+        "missing_fraction": {
+          "heart_rate": 0.0236,
+          "sbp": 0.0279,
+          "dbp": 0.0309,
+          "resp_rate": 0.0321,
+          "spo2": 0.0325,
+          "temperature": 0.0408,
+          "pain": 0.0764,
+          "age": 1.0,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 84.0,
+          "sbp": 133.0,
+          "dbp": 77.0,
+          "resp_rate": 18.0,
+          "spo2": 99.0,
+          "temperature": 36.67,
+          "pain": 4.0,
+          "age": null
+        },
+        "sex_male_fraction": 0.462,
+        "arrival": {
+          "walk_in": 0.5992,
+          "ambulance": 0.362,
+          "unknown": 0.0356,
+          "other": 0.0032
+        },
+        "cc": {
+          "other": 0.167,
+          "abdominal_pain": 0.1286,
+          "trauma_injury": 0.0777,
+          "limb_pain": 0.0766,
+          "chest_pain": 0.076,
+          "dyspnoea": 0.0506,
+          "fall": 0.0475,
+          "weakness_neuro": 0.0421,
+          "fever_infection": 0.0415,
+          "gi_symptoms": 0.0414,
+          "dizziness_syncope": 0.0409,
+          "psychiatric": 0.0389,
+          "intoxication_substance": 0.028,
+          "headache": 0.0278,
+          "back_pain": 0.0267,
+          "altered_mental_status": 0.0249,
+          "gu_obgyn": 0.0206,
+          "cardiac_other": 0.0141,
+          "skin": 0.0125,
+          "seizure": 0.0094,
+          "allergic_reaction": 0.0072
+        },
+        "med_anticoagulant_fraction": 0.0818,
+        "med_antidiabetic_fraction": 0.1463,
+        "race_group": {
+          "white": 0.5913,
+          "black": 0.2142,
+          "hispanic": 0.0819,
+          "other": 0.0561,
+          "asian": 0.0421,
+          "unknown": 0.0144
+        }
+      }
+    }
+  },
+  "yale": {
+    "flow": {
+      "rows": 560486,
+      "excluded_missing_or_invalid_esi": 2457,
+      "final_rows": 558029
+    },
+    "overall": {
+      "n": 558029,
+      "esi_distribution": {
+        "1": 0.0094,
+        "2": 0.2931,
+        "3": 0.4233,
+        "4": 0.224,
+        "5": 0.0502
+      },
+      "missing_fraction": {
+        "heart_rate": 0.2944,
+        "sbp": 0.2977,
+        "dbp": 0.298,
+        "resp_rate": 0.3023,
+        "spo2": 0.4827,
+        "temperature": 0.3246,
+        "pain": 1.0,
+        "age": 0.0212,
+        "sex_male": 0.0
+      },
+      "median": {
+        "heart_rate": 84.0,
+        "sbp": 131.0,
+        "dbp": 80.0,
+        "resp_rate": 18.0,
+        "spo2": 98.0,
+        "temperature": 36.67,
+        "pain": null,
+        "age": 48.0
+      },
+      "sex_male_fraction": 0.4474,
+      "arrival": {
+        "walk_in": 0.6104,
+        "ambulance": 0.3399,
+        "unknown": 0.0373,
+        "other": 0.0125
+      },
+      "cc": {
+        "other": 0.1908,
+        "abdominal_pain": 0.1144,
+        "trauma_injury": 0.0885,
+        "limb_pain": 0.0722,
+        "chest_pain": 0.064,
+        "dyspnoea": 0.0553,
+        "fever_infection": 0.0514,
+        "fall": 0.0446,
+        "intoxication_substance": 0.0405,
+        "psychiatric": 0.0366,
+        "dizziness_syncope": 0.0326,
+        "gi_symptoms": 0.0319,
+        "back_pain": 0.0317,
+        "weakness_neuro": 0.0268,
+        "headache": 0.0266,
+        "gu_obgyn": 0.0241,
+        "skin": 0.0215,
+        "altered_mental_status": 0.0201,
+        "cardiac_other": 0.0131,
+        "seizure": 0.0076,
+        "allergic_reaction": 0.0057
+      },
+      "med_anticoagulant_fraction": 0.0323,
+      "med_antidiabetic_fraction": 0.0558,
+      "race_group": {
+        "white": 0.5146,
+        "black": 0.2776,
+        "hispanic": 0.1671,
+        "other": 0.0255,
+        "asian": 0.0101,
+        "unknown": 0.0051
+      }
+    },
+    "by_site": {
+      "yale_a": {
+        "n": 320033,
+        "esi_distribution": {
+          "1": 0.0143,
+          "2": 0.379,
+          "3": 0.3868,
+          "4": 0.1642,
+          "5": 0.0556
+        },
+        "missing_fraction": {
+          "heart_rate": 0.2435,
+          "sbp": 0.2473,
+          "dbp": 0.2477,
+          "resp_rate": 0.2543,
+          "spo2": 0.4498,
+          "temperature": 0.2914,
+          "pain": 1.0,
+          "age": 0.0167,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 85.0,
+          "sbp": 130.0,
+          "dbp": 79.0,
+          "resp_rate": 18.0,
+          "spo2": 98.0,
+          "temperature": 36.67,
+          "pain": null,
+          "age": 47.0
+        },
+        "sex_male_fraction": 0.464,
+        "arrival": {
+          "walk_in": 0.5159,
+          "ambulance": 0.4006,
+          "unknown": 0.0648,
+          "other": 0.0187
+        },
+        "cc": {
+          "other": 0.1885,
+          "abdominal_pain": 0.1097,
+          "trauma_injury": 0.0851,
+          "limb_pain": 0.0654,
+          "chest_pain": 0.0652,
+          "dyspnoea": 0.0564,
+          "intoxication_substance": 0.0519,
+          "fever_infection": 0.0479,
+          "psychiatric": 0.0457,
+          "fall": 0.0402,
+          "dizziness_syncope": 0.0334,
+          "weakness_neuro": 0.0323,
+          "gi_symptoms": 0.0297,
+          "headache": 0.0284,
+          "back_pain": 0.0277,
+          "altered_mental_status": 0.0225,
+          "gu_obgyn": 0.0218,
+          "skin": 0.0189,
+          "cardiac_other": 0.0129,
+          "seizure": 0.0103,
+          "allergic_reaction": 0.006
+        },
+        "med_anticoagulant_fraction": 0.0325,
+        "med_antidiabetic_fraction": 0.0535,
+        "race_group": {
+          "white": 0.4919,
+          "black": 0.2681,
+          "hispanic": 0.1899,
+          "other": 0.0297,
+          "asian": 0.0145,
+          "unknown": 0.0058
+        }
+      },
+      "yale_b": {
+        "n": 166335,
+        "esi_distribution": {
+          "1": 0.0041,
+          "2": 0.2315,
+          "3": 0.4566,
+          "4": 0.2681,
+          "5": 0.0397
+        },
+        "missing_fraction": {
+          "heart_rate": 0.4133,
+          "sbp": 0.4156,
+          "dbp": 0.4157,
+          "resp_rate": 0.4152,
+          "spo2": 0.5821,
+          "temperature": 0.4175,
+          "pain": 1.0,
+          "age": 0.0283,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 84.0,
+          "sbp": 133.0,
+          "dbp": 81.0,
+          "resp_rate": 18.0,
+          "spo2": 98.0,
+          "temperature": 36.72,
+          "pain": null,
+          "age": 49.0
+        },
+        "sex_male_fraction": 0.4174,
+        "arrival": {
+          "walk_in": 0.6579,
+          "ambulance": 0.3377,
+          "other": 0.0043,
+          "unknown": 0.0001
+        },
+        "cc": {
+          "other": 0.1902,
+          "abdominal_pain": 0.1187,
+          "limb_pain": 0.0822,
+          "trauma_injury": 0.0691,
+          "chest_pain": 0.0686,
+          "dyspnoea": 0.0599,
+          "fever_infection": 0.0516,
+          "fall": 0.0471,
+          "back_pain": 0.0373,
+          "intoxication_substance": 0.0351,
+          "gi_symptoms": 0.0342,
+          "psychiatric": 0.0327,
+          "dizziness_syncope": 0.032,
+          "gu_obgyn": 0.0284,
+          "headache": 0.0249,
+          "skin": 0.0238,
+          "altered_mental_status": 0.0213,
+          "weakness_neuro": 0.021,
+          "cardiac_other": 0.0124,
+          "seizure": 0.0051,
+          "allergic_reaction": 0.0044
+        },
+        "med_anticoagulant_fraction": 0.0374,
+        "med_antidiabetic_fraction": 0.0715,
+        "race_group": {
+          "black": 0.4035,
+          "white": 0.3977,
+          "hispanic": 0.169,
+          "other": 0.022,
+          "unknown": 0.004,
+          "asian": 0.0038
+        }
+      },
+      "yale_c": {
+        "n": 71661,
+        "esi_distribution": {
+          "1": 0.0003,
+          "2": 0.0521,
+          "3": 0.509,
+          "4": 0.3885,
+          "5": 0.0501
+        },
+        "missing_fraction": {
+          "heart_rate": 0.2455,
+          "sbp": 0.2488,
+          "dbp": 0.2492,
+          "resp_rate": 0.2543,
+          "spo2": 0.3992,
+          "temperature": 0.2575,
+          "pain": 1.0,
+          "age": 0.0254,
+          "sex_male": 0.0
+        },
+        "median": {
+          "heart_rate": 83.0,
+          "sbp": 136.0,
+          "dbp": 81.0,
+          "resp_rate": 18.0,
+          "spo2": 98.0,
+          "temperature": 36.67,
+          "pain": null,
+          "age": 54.0
+        },
+        "sex_male_fraction": 0.4432,
+        "arrival": {
+          "walk_in": 0.9218,
+          "ambulance": 0.074,
+          "other": 0.0037,
+          "unknown": 0.0005
+        },
+        "cc": {
+          "other": 0.2026,
+          "trauma_injury": 0.1484,
+          "abdominal_pain": 0.1253,
+          "limb_pain": 0.0794,
+          "fever_infection": 0.0667,
+          "fall": 0.0582,
+          "chest_pain": 0.0474,
+          "dyspnoea": 0.0398,
+          "gi_symptoms": 0.0365,
+          "back_pain": 0.0364,
+          "dizziness_syncope": 0.0304,
+          "skin": 0.0281,
+          "gu_obgyn": 0.0248,
+          "headache": 0.0222,
+          "weakness_neuro": 0.0157,
+          "cardiac_other": 0.0156,
+          "allergic_reaction": 0.0073,
+          "altered_mental_status": 0.0066,
+          "psychiatric": 0.0052,
+          "intoxication_substance": 0.002,
+          "seizure": 0.0014
+        },
+        "med_anticoagulant_fraction": 0.0194,
+        "med_antidiabetic_fraction": 0.0292,
+        "race_group": {
+          "white": 0.8878,
+          "hispanic": 0.0605,
+          "black": 0.0275,
+          "other": 0.0148,
+          "asian": 0.0049,
+          "unknown": 0.0045
+        }
+      }
+    }
+  }
+}
