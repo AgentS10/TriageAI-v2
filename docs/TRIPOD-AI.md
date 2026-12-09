@@ -31,15 +31,16 @@ Status: `done`, `partial`, `todo`.
 | Methods: model output | Probabilities and decision rule, including sensitivity-based thresholds | Report 2.5, 2.8, docs/MODEL_CARD.md | done |
 | Methods: development vs evaluation | Differences in setting, eligibility, outcome, predictors | Report 2.1, 3.1, 3.4 | done |
 | Methods: model updating | Recalibration and missingness augmentation | Report 2.5, 2.6 | done |
-| Methods: ethics | Approval or exemption, data agreements | Report 5 | partial (confirm whether the user's institution requires approval for secondary analysis) |
+| Methods: ethics | Approval or exemption, data agreements | Report 5 | done |
 | Open science | Funding, conflicts of interest | Report 5 | done |
 | Open science | Protocol and registration | Report 5 (PLAN.md, not registered) | done |
 | Open science | Data availability | docs/DATA.md | done |
 | Open science | Code availability | This repository | done |
 | Patient and public involvement | Statement | Report 5 (none) | done |
 | Results: participants | Flow, numbers, characteristics per dataset | Report 2.1, 3.1; reports/cohort_summary.json | done |
-| Results: model | Full specification or how to access it | config/, src/; trained model not shared (PhysioNet terms) | partial |
+| Results: model | Full specification or how to access it | config/, src/ give the full specification and training code; the fitted model is withheld because PhysioNet treats MIMIC-derived models as sensitive | done |
 | Results: performance | Discrimination and calibration with CIs, plots | Report 3.2, 3.3; reports/calibration/ | done |
 | Results: subgroups | Performance by group with CIs, unadjusted and adjusted for case mix | Report 3.5, 3.6; reports/fairness/, reports/followup/ | done |
 | Results: updating | Results of recalibration and augmentation | Report 3.3, 3.4 | done |
+| Results: error analysis | Where and why the model fails | Report 3.7; reports/error_analysis/ | done |
 | Discussion | Interpretation, limitations, usability, next steps | Report 4 | done |

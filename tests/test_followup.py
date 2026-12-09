@@ -40,3 +40,20 @@ def test_disagreement_cells_and_admission_table():
     assert rows["both_low"]["admitted_rate"] == 0.0
     small = f.admission_table(cells, adm, groups=pd.Series(["a"] * 200), min_n=100)
     assert all("note" in r for r in small)
+
+
+def test_kitagawa_decomposition_adds_up():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("ea", Path(__file__).resolve().parents[1] / "scripts" / "run_error_analysis.py")
+    ea = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ea)
+    ra = pd.Series({"x": 0.2, "y": 0.5})
+    rb = pd.Series({"x": 0.1, "y": 0.5})
+    ma = pd.Series({"x": 0.5, "y": 0.5})
+    mb = pd.Series({"x": 0.8, "y": 0.2})
+    d = ea.kitagawa(ra, ma, rb, mb)
+    assert d["gap"] == pytest.approx(0.35 - 0.18)
+    assert d["due_to_complaint_mix"] + d["due_to_within_complaint_rates"] == pytest.approx(d["gap"])
+    same_mix = ea.kitagawa(ra, ma, rb, ma)
+    assert same_mix["due_to_complaint_mix"] == pytest.approx(0.0)

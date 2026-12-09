@@ -323,6 +323,36 @@ references male, age 45 to 64, white, ambulance):
   - At Yale the nurse ESI did better (0.768 against 0.745).
   - ESI has only five levels, so its AUC is reduced by ties.
 
+### 3.7 Why high-acuity visits are missed (`reports/error_analysis/`)
+This section uses the same 90%-sensitivity rule as 3.6. For each comparison,
+a Kitagawa decomposition splits the gap in miss rate between the two groups
+into two parts: a different mix of complaints, and different miss rates
+within the same complaint.
+
+| Site | Comparison | Miss rates | Gap | From complaint mix | From within-complaint rates |
+|---|---|---|---|---|---|
+| MIMIC | women vs men | 0.118 vs 0.078 | 0.040 | 0.003 | 0.037 |
+| MIMIC | age 18 to 44 vs 45 to 64 | 0.208 vs 0.091 | 0.116 | 0.011 | 0.106 |
+| MIMIC | walk-in vs ambulance | 0.182 vs 0.028 | 0.154 | 0.001 | 0.153 |
+| Yale | women vs men | 0.080 vs 0.057 | 0.023 | 0.001 | 0.022 |
+| Yale | age 18 to 44 vs 45 to 64 | 0.130 vs 0.061 | 0.070 | 0.014 | 0.056 |
+| Yale | walk-in vs ambulance | 0.147 vs 0.017 | 0.130 | 0.006 | 0.124 |
+
+- **Within-complaint rates explain almost all of each gap.** The model scores
+  the same complaint as less urgent in these groups, so the gap is not a
+  matter of complaint mix.
+- **Main contributors:**
+  - the broad "other" complaint category;
+  - abdominal pain (walk-in high-acuity abdominal pain was missed 66% of
+    the time at MIMIC and 52% at Yale, against 18% and 6% by ambulance);
+  - headache and gastrointestinal symptoms in younger adults;
+  - trauma in walk-in patients.
+- **Missed high-acuity visits have ordinary triage vitals** (median heart
+  rate 84 at MIMIC and 85 at Yale), almost never with all vitals missing.
+  The nurse's ESI 1 to 2 decision in these cases rests on information the
+  model does not have: the complaint in detail, history, pain, and how the
+  patient looks.
+
 ## 4. Discussion
 
 **Main findings.**
@@ -338,8 +368,9 @@ references male, age 45 to 64, white, ambulance):
    Triage practice itself differs between the sites.
 5. High-acuity women, younger adults and walk-in patients are missed more
    often at both sites, after adjustment for case mix. Arrival mode is the
-   largest factor. This is where error analysis with clinicians should
-   start.
+   largest factor. The gap sits within the same complaints, and missed
+   patients have normal vitals. The coarse complaint categories cannot
+   express what made the nurse call these patients high acuity.
 
 **Implications.** Before moving a triage model, compare missingness patterns
 and their relation to the outcome between sites. Train with missingness
@@ -362,17 +393,19 @@ development results.
   could flatter that model.
 - Pain is missing at Yale. Complaint harmonisation uses hand-written rules.
 - The arg-max decision rule is not a clinical threshold.
-- Both sites are US academic systems. Nothing here speaks to other health
-  systems.
+- Both sites are large US health systems, one academic and one with an
+  academic and two community EDs. Nothing here speaks to other countries
+  or health systems.
 
 **Next steps.**
 - Explicit missingness indicators, checked for their meaning at each site.
 - Choose the high-acuity threshold with clinicians, weighing missed cases
   against alert load (section 3.6 gives the trade-off at three sensitivity
   levels).
-- Find out why high-acuity women, younger adults and walk-in patients are
-  missed more often, for example through complaint-level error analysis and
-  review by clinicians.
+- Richer complaint information: finer categories or text representations
+  of the free-text complaint at MIMIC, checked against Yale's complaint
+  flags. Start with abdominal pain and the "other" category.
+- Clinician review of a sample of missed walk-in high-acuity visits.
 - Use outcomes less tied to care decisions than admission, such as critical
   interventions, ICU admission or death, where the data allow.
 
@@ -380,10 +413,14 @@ development results.
 - **Funding:** none.
 - **Conflicts of interest:** none.
 - **Patient and public involvement:** none in this analysis.
-- **Ethics:** secondary analysis of de-identified data. MIMIC-IV and
-  MIMIC-IV-ED were used under the PhysioNet Credentialed Health Data
-  License, and the Yale data under the citation terms of its authors. No
-  new ethical approval was sought for this secondary analysis.
+- **Ethics:** secondary analysis of de-identified data, with no contact
+  with patients or new data collection. MIMIC-IV and MIMIC-IV-ED were used
+  under the PhysioNet Credentialed Health Data License and Data Use
+  Agreement, and the Yale data under the citation terms of its authors.
+  The original BSc project, which used the same two datasets, was covered
+  by a university ethics application for student projects. This follow-up
+  analysis was done independently of a degree programme, and no further
+  approval was sought.
 - **Protocol:** `PLAN.md`, agreed before milestones 2 to 4 were run. Not
   registered.
 - **Code:** this repository. Data and trained models are not shared (see

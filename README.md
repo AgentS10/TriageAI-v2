@@ -1,5 +1,7 @@
 # TriageAI v2
 
+[![tests](https://github.com/AgentS10/TriageAI-v2/actions/workflows/tests.yml/badge.svg)](https://github.com/AgentS10/TriageAI-v2/actions/workflows/tests.yml)
+
 Development and external validation of a machine-learning model that predicts
 the Emergency Severity Index (ESI) assigned at emergency department triage.
 The model is trained on MIMIC-IV-ED (Beth Israel Deaconess Medical Center,
@@ -40,7 +42,9 @@ pipeline with constant features, a split by visit and oversampling. See
    features reached 0.838 there.
 5. **Critical under-triage is uneven.** At both sites, high-acuity women,
    younger adults and walk-in patients are missed more often, even after
-   adjusting for case mix. The raw differences by race and ethnicity at Yale
+   adjusting for case mix. The gap sits within the same complaints, and
+   missed patients have normal vitals, so the coarse complaint categories are
+   the clearest limit. The raw differences by race and ethnicity at Yale
    disappear after adjustment.
 6. **A safety threshold transfers in the safe direction.** A rule set on
    MIMIC for 90% sensitivity to ESI 1-2 kept at least 90% sensitivity at
@@ -51,6 +55,7 @@ Details: [calibration](reports/calibration/calibration_summary.md),
 [subgroups](reports/fairness/fairness_summary.md),
 [baseline and comparison models](reports/baseline/baseline_summary.md),
 [thresholds, adjusted subgroups and admission check](reports/followup/followup_summary.md),
+[error analysis](reports/error_analysis/error_analysis_summary.md),
 [model card](docs/MODEL_CARD.md),
 [TRIPOD+AI checklist](docs/TRIPOD-AI.md).
 
@@ -59,7 +64,8 @@ Details: [calibration](reports/calibration/calibration_summary.md),
 ```
 config/            experiment.yaml (model, split; hashed into results), analysis.yaml, local paths
 src/triage_v2/     harmonise, cohorts, split, model, metrics, calibration, shift, fairness, followup
-scripts/           build_cohorts.py, run_baseline.py, run_calibration.py, run_shift.py, run_fairness.py, run_followup.py
+scripts/           build_cohorts.py, run_baseline.py, run_calibration.py, run_shift.py, run_fairness.py, run_followup.py,
+                   run_error_analysis.py
 tests/             unit tests, plus guards that stop data or models being committed
 reports/           aggregate results only, and REPORT.md
 docs/              data sources and licences, model card, TRIPOD+AI checklist
@@ -83,6 +89,7 @@ python scripts/run_calibration.py
 python scripts/run_shift.py
 python scripts/run_fairness.py
 python scripts/run_followup.py
+python scripts/run_error_analysis.py
 ```
 
 All row-level outputs and trained models are written to `work_dir`, which
@@ -105,6 +112,11 @@ described in Hong et al., PLoS ONE 2018, which anyone using it must cite.
 - Both sites are large US health systems. Results say nothing about other
   countries or ED types.
 - Research code. Not for clinical use.
+
+## Citing
+
+See [CITATION.cff](CITATION.cff). Please also cite MIMIC-IV, MIMIC-IV-ED and
+Hong et al. 2018 for the data.
 
 ## Licence
 

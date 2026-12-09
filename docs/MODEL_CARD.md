@@ -10,7 +10,7 @@ shortened. Numbers are in `reports/`.
 - Post-hoc temperature scaling fitted on the validation partition
   (`reports/calibration/`).
 - Name in the code: `harmonised_no_meds`.
-- Developer: M.S.M. Sajidh. Research prototype, version 0.1.
+- Developer: M.S.M. Sajidh. Research prototype, version 0.2.
 
 ## Intended use
 - Research into how triage models transfer between hospitals: calibration,
@@ -55,8 +55,15 @@ intervals.
 - MIMIC-derived models are treated as sensitive. The trained model is not
   distributed.
 
+## Known failure modes
+- Over-triage to ESI 1 when triage vitals are missing at a site where
+  missing vitals are routine (`reports/shift/`).
+- High-acuity patients with normal vitals are missed more often, especially
+  walk-in patients, women and younger adults, mostly with abdominal pain or
+  complaints in the broad "other" category (`reports/error_analysis/`).
+
 ## Caveats
-- Both sites are large US academic health systems.
+- Both sites are large US health systems (Yale includes two community EDs).
 - Yale data have no patient identifier and no pain score. Triage vitals are
   missing far more often in the Yale data than in MIMIC (see
   `reports/shift/`).
