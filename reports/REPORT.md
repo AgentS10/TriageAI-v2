@@ -36,7 +36,11 @@ harmonised categories.
   (0.837 to 0.840). The remaining gap reflects differences in how ESI was
   assigned at the two sites, not missing information.
 - Critical under-triage (true ESI 1 to 2 predicted as 3 to 5) was higher for
-  women, younger adults and walk-in patients at both sites.
+  women, younger adults and walk-in patients at both sites. These differences
+  remained after adjusting for case mix. The raw differences by race and
+  ethnicity at Yale did not remain.
+- A high-acuity threshold set on MIMIC for 90% sensitivity kept at least 90%
+  sensitivity at all three Yale EDs, at the cost of more alerts.
 
 **Conclusion.** Most of the external drop came from differences in data
 recording and triage practice, not from the patients themselves. Missingness
@@ -148,7 +152,23 @@ the-large for high acuity (mean predicted P(ESI 1 to 2) minus observed
 rate). Probabilities are temperature-scaled, with 95% bootstrap intervals.
 Groups with fewer than 200 visits are suppressed.
 
-### 2.8 Sample size
+### 2.8 Follow-up analyses
+- **Decision thresholds:** thresholds on P(ESI 1)+P(ESI 2) chosen on MIMIC
+  validation data for 85%, 90% and 95% sensitivity, then applied unchanged
+  to the MIMIC test set and to each Yale ED. For reference, the threshold
+  each target would need if refit on Yale.
+- **Case-mix adjustment:** among nurse-labelled ESI 1 to 2 visits, logistic
+  regression of a miss by the 90%-sensitivity rule on sex, age band, race
+  and ethnicity, and arrival. Fitted unadjusted, then adjusted for each
+  other plus complaint category and all-vitals-missing.
+- **Admission as a second outcome:** admitted against discharged home (other
+  dispositions excluded at MIMIC; Yale includes only these two). Admission
+  rate in each cell of nurse-by-model agreement on high acuity, with Wilson
+  intervals. AUC of the nurse ESI and of the model score for ranking
+  admission. Admission is itself a care decision, so this checks the labels
+  but does not replace them.
+
+### 2.9 Sample size
 For external validation, Riley et al. (Stat Med 2021) recommend at least
 several hundred events, chosen so that performance measures are estimated
 precisely. The smallest Yale class has 5,271
@@ -249,6 +269,60 @@ raised critical under-triage (0.275 to 0.418). That is a direct safety
 trade-off, and any deployment would need to set it with clinicians, for
 example through a threshold on P(ESI 1 to 2).
 
+### 3.6 Follow-up analyses (`reports/followup/`)
+
+**Thresholds.**
+- **MIMIC test:** the 90%-sensitivity threshold (0.211) gave sensitivity
+  0.902 (0.898 to 0.905) and specificity 0.501, flagging 66% of visits.
+- **Yale, primary model:** the same rule gave sensitivity 0.932 and
+  specificity 0.432, against 0.488 if the threshold were refit at Yale.
+  Sensitivity was at least 0.93 at each ED. The rule transferred in the safe
+  direction, but with more alerts.
+- **Yale, missingness-augmented model:** sensitivity 0.916 and specificity
+  0.491, close to the refit reference.
+- **Positive predictive value** depends on how common high acuity is. At
+  Yale ED C it was 0.084, because only 5% of visits there are ESI 1 to 2.
+
+**Adjusted odds of a missed high-acuity visit** (90%-sensitivity rule;
+references male, age 45 to 64, white, ambulance):
+
+| | MIMIC unadjusted | MIMIC adjusted | Yale unadjusted | Yale adjusted |
+|---|---|---|---|---|
+| Female | 1.59 (1.46 to 1.73) | 2.04 (1.81 to 2.31) | 1.43 (1.38 to 1.49) | 1.46 (1.39 to 1.54) |
+| Age 18 to 44 | 2.60 (2.36 to 2.87) | 3.89 (3.37 to 4.48) | 2.32 (2.22 to 2.42) | 2.12 (2.00 to 2.24) |
+| Age 80 and over | 0.29 (0.24 to 0.36) | 0.36 (0.27 to 0.46) | 0.30 (0.27 to 0.33) | 0.39 (0.34 to 0.44) |
+| Black | 1.13 (1.02 to 1.27) | 1.09 (0.93 to 1.27) | 1.37 (1.31 to 1.43) | 1.03 (0.97 to 1.09) |
+| Hispanic | 1.28 (1.09 to 1.51) | 1.00 (0.79 to 1.25) | 1.78 (1.69 to 1.87) | 1.02 (0.95 to 1.09) |
+| Asian | 1.57 (1.29 to 1.91) | 1.20 (0.91 to 1.58) | 1.85 (1.55 to 2.19) | 1.33 (1.06 to 1.66) |
+| Walk-in | 7.84 (6.97 to 8.81) | 17.29 (14.75 to 20.27) | 9.83 (9.32 to 10.36) | 10.98 (10.21 to 11.80) |
+
+- **Sex and age:** the higher odds for women and younger adults stayed after
+  adjustment.
+- **Race and ethnicity:** the raw differences for Black and Hispanic
+  patients at Yale disappeared after adjustment. They were explained by age,
+  arrival mode and complaint. The adjusted odds for Asian patients at Yale
+  stayed slightly raised, with a wide interval.
+- **Arrival mode** was the strongest factor. A high-acuity patient who walked
+  in was far more likely to be missed than one who arrived by ambulance.
+
+**Admission.**
+- **Disagreement cells:** at MIMIC, 36% of visits the model flagged as high
+  acuity but the nurse did not ended in admission. That compares with 17%
+  where both said low acuity and 63% where both said high. At Yale the
+  figures were 25%, 10% and 58%.
+- **By race and ethnicity:** the excess admission rate in the model-only
+  high cell was smaller for Black and Hispanic patients than for white
+  patients. At MIMIC: Black 30% against 12%, Hispanic 22% against 12%, white
+  41% against 22%. So the model's extra high-acuity predictions for Black
+  and Hispanic patients (section 3.5) were less often followed by admission.
+  Judged by admission, there is no sign that nurses under-triaged these
+  groups.
+- **Ranking admission:**
+  - At MIMIC the model score did better than the nurse ESI (AUC 0.727
+    against 0.699).
+  - At Yale the nurse ESI did better (0.768 against 0.745).
+  - ESI has only five levels, so its AUC is reduced by ties.
+
 ## 4. Discussion
 
 **Main findings.**
@@ -262,6 +336,10 @@ example through a threshold on P(ESI 1 to 2).
    correction that assumes stable features makes it worse.
 4. With the same features, a model trained at Yale does far better at Yale.
    Triage practice itself differs between the sites.
+5. High-acuity women, younger adults and walk-in patients are missed more
+   often at both sites, after adjustment for case mix. Arrival mode is the
+   largest factor. This is where error analysis with clinicians should
+   start.
 
 **Implications.** Before moving a triage model, compare missingness patterns
 and their relation to the outcome between sites. Train with missingness
@@ -274,7 +352,11 @@ development results.
 - The outcome is nurse-assigned ESI, so the model inherits any bias in it.
   The subgroup differences may reflect nurse practice, case mix or model
   error, and the results here cannot separate these.
-- Subgroup results are unadjusted for case mix.
+- The section 3.5 subgroup results are unadjusted. The adjusted analysis
+  (section 3.6) covers only misses of high-acuity visits, and only the
+  recorded covariates.
+- Admission depends on bed availability, local policy and the clinicians'
+  own judgement, which may share the same biases as triage.
 - The Yale public file has no patient identifier. The Yale local model's
   split is by visit, so repeat patients may appear on both sides, which
   could flatter that model.
@@ -285,10 +367,14 @@ development results.
 
 **Next steps.**
 - Explicit missingness indicators, checked for their meaning at each site.
-- Threshold selection for high acuity, with clinicians.
-- Subgroup analysis adjusted for case mix.
-- An analysis of nurse-label disagreement, for example using disposition
-  (admission) as a secondary outcome.
+- Choose the high-acuity threshold with clinicians, weighing missed cases
+  against alert load (section 3.6 gives the trade-off at three sensitivity
+  levels).
+- Find out why high-acuity women, younger adults and walk-in patients are
+  missed more often, for example through complaint-level error analysis and
+  review by clinicians.
+- Use outcomes less tied to care decisions than admission, such as critical
+  interventions, ICU admission or death, where the data allow.
 
 ## 5. Other information
 - **Funding:** none.

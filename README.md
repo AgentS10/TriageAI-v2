@@ -38,13 +38,19 @@ pipeline with constant features, a split by visit and oversampling. See
    correction that assumes stable features made calibration worse.
 4. **Triage practice itself differs.** A model trained at Yale with the same
    features reached 0.838 there.
-5. **Critical under-triage is uneven.** True ESI 1-2 predicted as 3-5 is more
-   common for women, younger adults and walk-in patients, at both sites.
+5. **Critical under-triage is uneven.** At both sites, high-acuity women,
+   younger adults and walk-in patients are missed more often, even after
+   adjusting for case mix. The raw differences by race and ethnicity at Yale
+   disappear after adjustment.
+6. **A safety threshold transfers in the safe direction.** A rule set on
+   MIMIC for 90% sensitivity to ESI 1-2 kept at least 90% sensitivity at
+   every Yale ED, with more alerts.
 
 Details: [calibration](reports/calibration/calibration_summary.md),
 [shift analysis](reports/shift/shift_summary.md),
 [subgroups](reports/fairness/fairness_summary.md),
 [baseline and comparison models](reports/baseline/baseline_summary.md),
+[thresholds, adjusted subgroups and admission check](reports/followup/followup_summary.md),
 [model card](docs/MODEL_CARD.md),
 [TRIPOD+AI checklist](docs/TRIPOD-AI.md).
 
@@ -52,8 +58,8 @@ Details: [calibration](reports/calibration/calibration_summary.md),
 
 ```
 config/            experiment.yaml (model, split; hashed into results), analysis.yaml, local paths
-src/triage_v2/     harmonise, cohorts, split, model, metrics, calibration, shift, fairness
-scripts/           build_cohorts.py, run_baseline.py, run_calibration.py, run_shift.py, run_fairness.py
+src/triage_v2/     harmonise, cohorts, split, model, metrics, calibration, shift, fairness, followup
+scripts/           build_cohorts.py, run_baseline.py, run_calibration.py, run_shift.py, run_fairness.py, run_followup.py
 tests/             unit tests, plus guards that stop data or models being committed
 reports/           aggregate results only, and REPORT.md
 docs/              data sources and licences, model card, TRIPOD+AI checklist
@@ -76,6 +82,7 @@ python scripts/run_baseline.py
 python scripts/run_calibration.py
 python scripts/run_shift.py
 python scripts/run_fairness.py
+python scripts/run_followup.py
 ```
 
 All row-level outputs and trained models are written to `work_dir`, which
@@ -94,7 +101,7 @@ described in Hong et al., PLoS ONE 2018, which anyone using it must cite.
 
 - The outcome is the ESI assigned by the triage nurse. That is a record of
   practice, not of true urgency, and the model inherits any bias in it.
-- Subgroup results are not adjusted for case mix.
+- Case-mix adjustment covers only the recorded covariates.
 - Both sites are large US health systems. Results say nothing about other
   countries or ED types.
 - Research code. Not for clinical use.

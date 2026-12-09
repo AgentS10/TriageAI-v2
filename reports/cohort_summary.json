@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-08T14:36:34+00:00",
+  "generated_utc": "2026-12-09T10:32:06+00:00",
   "experiment_hash": "77b637f0bbff",
   "mimic": {
     "flow": {
@@ -95,7 +95,9 @@
           "other": 0.0611,
           "asian": 0.0423,
           "unknown": 0.0153
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.3974,
+        "admit_or_home_fraction": 0.9429
       },
       "train": {
         "n": 292117,
@@ -166,7 +168,9 @@
           "other": 0.059,
           "asian": 0.0445,
           "unknown": 0.0147
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.3883,
+        "admit_or_home_fraction": 0.9424
       },
       "validation": {
         "n": 63317,
@@ -237,7 +241,9 @@
           "other": 0.0561,
           "asian": 0.0421,
           "unknown": 0.0144
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.3899,
+        "admit_or_home_fraction": 0.9402
       }
     }
   },
@@ -316,7 +322,9 @@
         "other": 0.0255,
         "asian": 0.0101,
         "unknown": 0.0051
-      }
+      },
+      "admitted_fraction_of_admit_or_home": 0.2975,
+      "admit_or_home_fraction": 1.0
     },
     "by_site": {
       "yale_a": {
@@ -388,7 +396,9 @@
           "other": 0.0297,
           "asian": 0.0145,
           "unknown": 0.0058
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.3193,
+        "admit_or_home_fraction": 1.0
       },
       "yale_b": {
         "n": 166335,
@@ -459,7 +469,9 @@
           "other": 0.022,
           "unknown": 0.004,
           "asian": 0.0038
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.3165,
+        "admit_or_home_fraction": 1.0
       },
       "yale_c": {
         "n": 71661,
@@ -530,7 +542,9 @@
           "other": 0.0148,
           "asian": 0.0049,
           "unknown": 0.0045
-        }
+        },
+        "admitted_fraction_of_admit_or_home": 0.1561,
+        "admit_or_home_fraction": 1.0
       }
     }
   }

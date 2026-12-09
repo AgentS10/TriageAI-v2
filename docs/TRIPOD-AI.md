@@ -22,13 +22,13 @@ Status: `done`, `partial`, `todo`.
 | Methods: data preparation | Cleaning, harmonisation, plausible ranges | Report 2.3, src/triage_v2/harmonise.py | done |
 | Methods: outcome | Definition, how and when assessed, blinding | Report 2.2 | done |
 | Methods: predictors | Definition, timing, measurement; why chosen | Report 2.3, docs/DATA.md | done |
-| Methods: sample size | Justification | Report 2.8 | done |
+| Methods: sample size | Justification | Report 2.9 | done |
 | Methods: missing data | Amount and handling | Report 2.3, 3.1; reports/shift/ | done |
 | Methods: analysis | Model type, tuning, internal validation approach | Report 2.4, config/experiment.yaml | done |
 | Methods: performance measures | Discrimination, calibration, clinical safety measures with CIs | Report 2.5 | done |
 | Methods: class imbalance | Approach and rationale | Report 2.4 (no resampling) | done |
 | Methods: fairness | Subgroups and measures | Report 2.7 | done |
-| Methods: model output | Probabilities and decision rule | Report 2.5, docs/MODEL_CARD.md | done |
+| Methods: model output | Probabilities and decision rule, including sensitivity-based thresholds | Report 2.5, 2.8, docs/MODEL_CARD.md | done |
 | Methods: development vs evaluation | Differences in setting, eligibility, outcome, predictors | Report 2.1, 3.1, 3.4 | done |
 | Methods: model updating | Recalibration and missingness augmentation | Report 2.5, 2.6 | done |
 | Methods: ethics | Approval or exemption, data agreements | Report 5 | partial (confirm whether the user's institution requires approval for secondary analysis) |
@@ -40,6 +40,6 @@ Status: `done`, `partial`, `todo`.
 | Results: participants | Flow, numbers, characteristics per dataset | Report 2.1, 3.1; reports/cohort_summary.json | done |
 | Results: model | Full specification or how to access it | config/, src/; trained model not shared (PhysioNet terms) | partial |
 | Results: performance | Discrimination and calibration with CIs, plots | Report 3.2, 3.3; reports/calibration/ | done |
-| Results: subgroups | Performance by group with CIs | Report 3.5; reports/fairness/ | done |
+| Results: subgroups | Performance by group with CIs, unadjusted and adjusted for case mix | Report 3.5, 3.6; reports/fairness/, reports/followup/ | done |
 | Results: updating | Results of recalibration and augmentation | Report 3.3, 3.4 | done |
 | Discussion | Interpretation, limitations, usability, next steps | Report 4 | done |

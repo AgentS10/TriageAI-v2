@@ -17,7 +17,7 @@ from . import harmonise as h
 COHORT_COLUMNS = [
     "patient_id", "site", "esi", "heart_rate", "sbp", "dbp", "resp_rate", "spo2",
     "temperature", "pain", "age", "sex_male", "arrival", "cc", "cc_v1",
-    "med_anticoagulant", "med_antidiabetic", "race_group",
+    "med_anticoagulant", "med_antidiabetic", "race_group", "admitted",
 ]
 
 
@@ -38,7 +38,7 @@ def build_mimic(ed_dir: Path, patients_path: Path | None) -> tuple[pd.DataFrame,
     flow["triage_rows"] = int(len(tri))
     stays = pd.read_csv(
         ed_dir / "edstays.csv",
-        usecols=["subject_id", "stay_id", "intime", "gender", "race", "arrival_transport"],
+        usecols=["subject_id", "stay_id", "intime", "gender", "race", "arrival_transport", "disposition"],
     )
     df = tri.merge(stays.drop(columns="subject_id"), on="stay_id", how="left")
 
@@ -89,6 +89,10 @@ def build_mimic(ed_dir: Path, patients_path: Path | None) -> tuple[pd.DataFrame,
         "med_anticoagulant": df["med_anticoagulant"],
         "med_antidiabetic": df["med_antidiabetic"],
         "race_group": _race_group(df["race"]),
+        # Secondary outcome: 1 admitted, 0 discharged home, missing for other
+        # dispositions (transfer, left, expired, other) so both sites compare
+        # admitted against discharged.
+        "admitted": df["disposition"].astype("string").str.upper().map({"ADMITTED": 1.0, "HOME": 0.0}),
     }).reset_index(drop=True)
     flow["final_rows"] = int(len(out))
     flow["patients"] = int(out["patient_id"].nunique())
@@ -130,6 +134,7 @@ def build_yale(rdata_path: Path) -> tuple[pd.DataFrame, dict]:
         "race_group": _race_group(
             df["race"].astype("string").where(df["ethnicity"].astype("string") != "Hispanic or Latino", "Hispanic")
         ),
+        "admitted": df["disposition"].astype("string").map({"Admit": 1.0, "Discharge": 0.0}).to_numpy(),
     }).reset_index(drop=True)
     flow["final_rows"] = int(len(out))
     return out[COHORT_COLUMNS], flow
@@ -149,5 +154,7 @@ def describe(df: pd.DataFrame) -> dict:
         "med_anticoagulant_fraction": round(float(df["med_anticoagulant"].mean()), 4),
         "med_antidiabetic_fraction": round(float(df["med_antidiabetic"].mean()), 4),
         "race_group": {k: round(float(v), 4) for k, v in df["race_group"].value_counts(normalize=True).items()},
+        "admitted_fraction_of_admit_or_home": (None if df["admitted"].isna().all() else round(float(df["admitted"].mean()), 4)),
+        "admit_or_home_fraction": round(float(df["admitted"].notna().mean()), 4),
     }
     return d

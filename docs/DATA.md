@@ -34,9 +34,9 @@ themselves.
   de-identified columns. Only visits that ended in admission or discharge are
   included (Hong et al. 2018).
 - Licence: no licence is stated in the GitHub repository. The authors ask
-  that research using the data cites the paper above. The Kaggle mirror's
-  licence still needs to be checked. Until it is clear, the data are not
-  redistributed here.
+  that research using the data cites the paper above. The Kaggle mirror lists
+  its licence as "Unknown" (checked 9 December 2026). The data are therefore
+  not redistributed here, and users should obtain them from the source.
 
 ## Feature mapping
 
